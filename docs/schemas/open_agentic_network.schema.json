@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://niqhter.github.io/oaw-veritas-mesh/schemas/open_agentic_network.schema.json",
+  "title": "Open Agentic Web Declarative Multi-Agent Network Schema (OAWP-1.0)",
+  "description": "Declarative JSON schema for interoperable browser and Python multi-agent meshes aligned with Cognizant Neuro-SAN, A2A Agent Cards, and MCP tool contracts.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "network_id",
+    "name",
+    "version",
+    "license",
+    "discovery_endpoints",
+    "front_man",
+    "default_sla",
+    "sly_data_policy",
+    "agents",
+    "a2a_channels",
+    "mcp_tools"
+  ],
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "const": "OAWP-1.0"
+    },
+    "network_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "name": {
+      "type": "string",
+      "minLength": 6
+    },
+    "domain": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "license": {
+      "type": "string",
+      "enum": [
+        "MIT",
+        "Apache-2.0",
+        "BSD-3-Clause"
+      ]
+    },
+    "public_web_url": {
+      "type": "string"
+    },
+    "repository_url": {
+      "type": "string"
+    },
+    "discovery_endpoints": {
+      "type": "object",
+      "required": [
+        "agent_card",
+        "agent_network",
+        "json_schema",
+        "llms_index"
+      ],
+      "properties": {
+        "agent_card": {
+          "type": "string"
+        },
+        "agent_network": {
+          "type": "string"
+        },
+        "json_schema": {
+          "type": "string"
+        },
+        "llms_index": {
+          "type": "string"
+        }
+      }
+    },
+    "front_man": {
+      "type": "string"
+    },
+    "default_sla": {
+      "type": "object",
+      "required": [
+        "max_budget_usd",
+        "max_latency_ms",
+        "cvar_alpha",
+        "require_merkle_receipt"
+      ],
+      "properties": {
+        "max_budget_usd": {
+          "type": "number",
+          "exclusiveMinimum": 0.0
+        },
+        "max_latency_ms": {
+          "type": "integer",
+          "minimum": 100
+        },
+        "cvar_alpha": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.25
+        },
+        "require_merkle_receipt": {
+          "type": "boolean"
+        }
+      }
+    },
+    "sly_data_policy": {
+      "type": "object",
+      "required": [
+        "isolation_mode",
+        "redact_from_public_prompts",
+        "protected_keys"
+      ],
+      "properties": {
+        "isolation_mode": {
+          "type": "string",
+          "const": "opaque_capability_handle"
+        },
+        "redact_from_public_prompts": {
+          "type": "boolean",
+          "const": true
+        },
+        "protected_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "tier",
+          "capabilities",
+          "downstream",
+          "tools",
+          "cost_per_call_usd",
+          "base_latency_ms"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "orchestrator",
+              "discovery",
+              "solver",
+              "auditor",
+              "synthesizer",
+              "external_web_endpoint"
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "downstream": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cost_per_call_usd": {
+            "type": "number",
+            "minimum": 0.0
+          },
+          "base_latency_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reliability_prior": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 1.0
+          }
+        }
+      }
+    },
+    "a2a_channels": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "channel_id",
+          "source",
+          "target",
+          "protocol",
+          "schema_contract"
+        ],
+        "properties": {
+          "channel_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "A2A-JSONRPC-2.0"
+            ]
+          },
+          "schema_contract": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mcp_tools": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "transport",
+          "deterministic",
+          "input_fields",
+          "output_fields"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "transport": {
+            "type": "string"
+          },
+          "deterministic": {
+            "type": "boolean"
+          },
+          "input_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

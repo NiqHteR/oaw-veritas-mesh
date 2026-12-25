@@ -1,0 +1,16 @@
+# OAW-VERITAS v1.1 - Open Agentic Web Declarative Multi-Agent Mesh (OAWP-1.0)
+> Open-source (MIT) browser-native and Python-isomorphic multi-agent network built for the Cognizant Open Agentic Web Challenge.
+
+## Live Open Web Endpoints
+- Interactive Browser Command Center (EN / TR): https://niqhter.github.io/oaw-veritas-mesh/
+- Root Declarative Agent Network (.json): https://niqhter.github.io/oaw-veritas-mesh/agent_network.json
+- Well-Known A2A Agent Card: https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json
+- Well-Known Agent Network Manifest: https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent-network.json
+- Formal Draft 2020-12 JSON Schema: https://niqhter.github.io/oaw-veritas-mesh/schemas/open_agentic_network.schema.json
+- GitHub Repository (MIT): https://github.com/NiqHteR/oaw-veritas-mesh
+
+## Domain Agent Network Topologies (4 Hot-Swappable .JSON Meshes)
+- Supply-Chain & Carbon Resilience: https://niqhter.github.io/oaw-veritas-mesh/networks/supply_chain_resilience.json
+- Multi-Cloud FinOps GPU Arbitrage: https://niqhter.github.io/oaw-veritas-mesh/networks/finops_cloud_arbitrage.json
+- Clinical Cold-Chain GxP Compliance: https://niqhter.github.io/oaw-veritas-mesh/networks/clinical_regulatory_procurement.json
+- Municipal Water-Grid & Climate Resilience: https://niqhter.github.io/oaw-veritas-mesh/networks/urban_water_climate_resilience.json

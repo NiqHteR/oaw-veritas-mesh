@@ -1,0 +1,404 @@
+{
+  "$schema": "https://niqhter.github.io/oaw-veritas-mesh/schemas/open_agentic_network.schema.json",
+  "protocol": "OAWP-1.0",
+  "standard_alignment": [
+    "Open-Agentic-Web-1.0",
+    "Cognizant-Neuro-SAN-Declarative-Agent-Network",
+    "A2A-WellKnown-AgentCard-1.0",
+    "MCP-Deterministic-Tool-Contract-1.0"
+  ],
+  "network_id": "oaw-veritas-clinical-compliance-v1.1",
+  "name": "OAW-VERITAS Autonomous Clinical Trial Cold-Chain & GxP Compliance Mesh",
+  "domain": "clinical_regulatory_procurement",
+  "version": "1.1.0",
+  "license": "MIT",
+  "public_web_url": "https://niqhter.github.io/oaw-veritas-mesh/",
+  "repository_url": "https://github.com/NiqHteR/oaw-veritas-mesh",
+  "default_mission": "Orchestrate Phase-III biologics kit distribution across 18 EU/TR sites with strict 2-8C excursion CVaR < 4%, EMA Annex-15 audit receipts, and zero patient-ID exposure.",
+  "discovery_endpoints": {
+    "agent_card": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json",
+    "agent_network": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent-network.json",
+    "json_schema": "https://niqhter.github.io/oaw-veritas-mesh/schemas/open_agentic_network.schema.json",
+    "llms_index": "https://niqhter.github.io/oaw-veritas-mesh/llms.txt"
+  },
+  "front_man": "nexus_front_orchestrator",
+  "default_sla": {
+    "max_budget_usd": 0.09,
+    "max_latency_ms": 1800,
+    "cvar_alpha": 0.05,
+    "require_merkle_receipt": true
+  },
+  "sly_data_policy": {
+    "isolation_mode": "opaque_capability_handle",
+    "redact_from_public_prompts": true,
+    "protected_keys": [
+      "tenant_api_secret",
+      "erp_bearer_token",
+      "patient_cohort_salt",
+      "scada_hmac_secret"
+    ]
+  },
+  "llm_gateway_profile": {
+    "default_mode": "isomorphic_neuro_symbolic_mesh",
+    "browser_byok_supported": true,
+    "compatible_endpoints": [
+      "https://api.openai.com/v1/chat/completions",
+      "https://openrouter.ai/api/v1/chat/completions",
+      "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+    ]
+  },
+  "agents": [
+    {
+      "id": "nexus_front_orchestrator",
+      "role": "Front-Man Intent Decomposer & Budget/Latency SLA Router",
+      "tier": "orchestrator",
+      "capabilities": [
+        "intent_dag_synthesis",
+        "sla_budget_allocation",
+        "sly_data_vault_sealing"
+      ],
+      "downstream": [
+        "discovery_registry_scout",
+        "pareto_cvar_solver"
+      ],
+      "tools": [
+        "sly_data_handle_mint",
+        "dag_topological_planner"
+      ],
+      "cost_per_call_usd": 0.009,
+      "base_latency_ms": 145,
+      "reliability_prior": 0.992
+    },
+    {
+      "id": "discovery_registry_scout",
+      "role": "Open-Web .well-known Registry Scout & LinUCB Trust Router",
+      "tier": "discovery",
+      "capabilities": [
+        "well_known_agent_discovery",
+        "linucb_contextual_bandit",
+        "hot_failover_routing"
+      ],
+      "downstream": [
+        "pareto_cvar_solver",
+        "sentinel_policy_auditor"
+      ],
+      "tools": [
+        "well_known_manifest_verifier",
+        "linucb_endpoint_scorer"
+      ],
+      "cost_per_call_usd": 0.011,
+      "base_latency_ms": 190,
+      "reliability_prior": 0.985
+    },
+    {
+      "id": "pareto_cvar_solver",
+      "role": "Monte Carlo CVaR95, Pareto Frontier & Exact Shapley Attribution Solver",
+      "tier": "solver",
+      "capabilities": [
+        "monte_carlo_cvar95",
+        "pareto_frontier_extraction",
+        "exact_coalition_shapley"
+      ],
+      "downstream": [
+        "sentinel_policy_auditor",
+        "veritas_consensus_synthesizer"
+      ],
+      "tools": [
+        "cvar_pareto_optimizer",
+        "shapley_coalition_valuator"
+      ],
+      "cost_per_call_usd": 0.014,
+      "base_latency_ms": 230,
+      "reliability_prior": 0.989
+    },
+    {
+      "id": "sentinel_policy_auditor",
+      "role": "Zero-Trust Sly-Data Guardrail, Schema Drift & Conformal Risk Auditor",
+      "tier": "auditor",
+      "capabilities": [
+        "sly_data_zero_leak_audit",
+        "mondrian_conformal_set",
+        "byzantine_quarantine"
+      ],
+      "downstream": [
+        "veritas_consensus_synthesizer"
+      ],
+      "tools": [
+        "mondrian_conformal_calibrator",
+        "zero_leak_envelope_inspector"
+      ],
+      "cost_per_call_usd": 0.01,
+      "base_latency_ms": 160,
+      "reliability_prior": 0.994
+    },
+    {
+      "id": "veritas_consensus_synthesizer",
+      "role": "Byzantine-Resilient Log-Odds Synthesizer & SHA-256 Merkle Receipt Notary",
+      "tier": "synthesizer",
+      "capabilities": [
+        "bft_log_odds_consensus",
+        "sha256_merkle_notarization",
+        "signed_json_bundle_export"
+      ],
+      "downstream": [],
+      "tools": [
+        "sha256_merkle_tree_sealer"
+      ],
+      "cost_per_call_usd": 0.008,
+      "base_latency_ms": 125,
+      "reliability_prior": 0.996
+    }
+  ],
+  "external_web_endpoints": [
+    {
+      "id": "ext_ema_gxp_validator",
+      "label": "EMA Annex-15 & Good Distribution Practice Agent",
+      "endpoint": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json#ema-gxp",
+      "reliability": 0.984,
+      "latency_ms": 155,
+      "cost_usd": 0.008,
+      "cap_vec": [
+        0.97,
+        0.96,
+        0.94,
+        0.98
+      ]
+    },
+    {
+      "id": "ext_biologics_cryo_depot",
+      "label": "Certified 2-8C Smart-Sensor Depot Mesh Agent",
+      "endpoint": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json#cryo-depot",
+      "reliability": 0.968,
+      "latency_ms": 170,
+      "cost_usd": 0.007,
+      "cap_vec": [
+        0.95,
+        0.93,
+        0.91,
+        0.96
+      ]
+    },
+    {
+      "id": "ext_customs_ata_carnet",
+      "label": "Electronic Customs Bio-Clearance Agent",
+      "endpoint": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json#bio-customs",
+      "reliability": 0.954,
+      "latency_ms": 165,
+      "cost_usd": 0.006,
+      "cap_vec": [
+        0.91,
+        0.92,
+        0.93,
+        0.93
+      ]
+    }
+  ],
+  "candidate_action_space": [
+    {
+      "plan_id": "C1_DUAL_DEPOT_PCM_TELEMETRY",
+      "title": "Dual-Hub Phase-Change Smart Containers + Pre-Cleared Bio-Lane",
+      "base_cost_k": 96.5,
+      "cost_vol_k": 5.1,
+      "lead_days": 5.3,
+      "carbon_tons": 14.8,
+      "disruption_prob": 0.024
+    },
+    {
+      "plan_id": "C2_SINGLE_HUB_DRY_ICE_AIR",
+      "title": "Single-Hub Express Air Courier (High Excursion Tail)",
+      "base_cost_k": 118.0,
+      "cost_vol_k": 14.2,
+      "lead_days": 4.6,
+      "carbon_tons": 39.0,
+      "disruption_prob": 0.092
+    },
+    {
+      "plan_id": "C3_REGIONAL_BUFFER_MICRODEPOT",
+      "title": "3-Region GxP Micro-Depot Ring + Continuous IoT Cold-Guard",
+      "base_cost_k": 99.2,
+      "cost_vol_k": 4.4,
+      "lead_days": 4.9,
+      "carbon_tons": 13.1,
+      "disruption_prob": 0.019
+    },
+    {
+      "plan_id": "C4_STANDARD_PHARMA_FREIGHT",
+      "title": "Legacy Consolidated Distributor Freight (Baseline)",
+      "base_cost_k": 108.0,
+      "cost_vol_k": 24.8,
+      "lead_days": 9.7,
+      "carbon_tons": 27.5,
+      "disruption_prob": 0.215
+    }
+  ],
+  "a2a_channels": [
+    {
+      "channel_id": "ch_front_to_scout",
+      "source": "nexus_front_orchestrator",
+      "target": "discovery_registry_scout",
+      "protocol": "A2A-JSONRPC-2.0",
+      "schema_contract": "#/definitions/DiscoveryTaskEnvelope"
+    },
+    {
+      "channel_id": "ch_front_to_solver",
+      "source": "nexus_front_orchestrator",
+      "target": "pareto_cvar_solver",
+      "protocol": "A2A-JSONRPC-2.0",
+      "schema_contract": "#/definitions/OptimizationEnvelope"
+    },
+    {
+      "channel_id": "ch_scout_to_solver",
+      "source": "discovery_registry_scout",
+      "target": "pareto_cvar_solver",
+      "protocol": "A2A-JSONRPC-2.0",
+      "schema_contract": "#/definitions/VerifiedTelemetryEnvelope"
+    },
+    {
+      "channel_id": "ch_scout_to_auditor",
+      "source": "discovery_registry_scout",
+      "target": "sentinel_policy_auditor",
+      "protocol": "A2A-JSONRPC-2.0",
+      "schema_contract": "#/definitions/EndpointAttestationEnvelope"
+    },
+    {
+      "channel_id": "ch_solver_to_auditor",
+      "source": "pareto_cvar_solver",
+      "target": "sentinel_policy_auditor",
+      "protocol": "A2A-JSONRPC-2.0",
+      "schema_contract": "#/definitions/ParetoDecisionEnvelope"
+    },
+    {
+      "channel_id": "ch_solver_to_synth",
+      "source": "pareto_cvar_solver",
+      "target": "veritas_consensus_synthesizer",
+      "protocol": "A2A-JSONRPC-2.0",
+      "schema_contract": "#/definitions/ParetoDecisionEnvelope"
+    },
+    {
+      "channel_id": "ch_auditor_to_synth",
+      "source": "sentinel_policy_auditor",
+      "target": "veritas_consensus_synthesizer",
+      "protocol": "A2A-JSONRPC-2.0",
+      "schema_contract": "#/definitions/ConformalAuditVerdictEnvelope"
+    }
+  ],
+  "mcp_tools": [
+    {
+      "name": "sly_data_handle_mint",
+      "transport": "inproc-vault",
+      "deterministic": true,
+      "input_fields": [
+        "private_payload"
+      ],
+      "output_fields": [
+        "opaque_handle",
+        "redacted_keys_count"
+      ]
+    },
+    {
+      "name": "dag_topological_planner",
+      "transport": "inproc-jsonrpc",
+      "deterministic": true,
+      "input_fields": [
+        "mission_text",
+        "sla"
+      ],
+      "output_fields": [
+        "ordered_stages",
+        "budget_split"
+      ]
+    },
+    {
+      "name": "well_known_manifest_verifier",
+      "transport": "https-json",
+      "deterministic": true,
+      "input_fields": [
+        "endpoint_url",
+        "schema_id"
+      ],
+      "output_fields": [
+        "schema_valid",
+        "capabilities"
+      ]
+    },
+    {
+      "name": "linucb_endpoint_scorer",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "input_fields": [
+        "context_vec",
+        "endpoints",
+        "alpha_ucb"
+      ],
+      "output_fields": [
+        "ranked_endpoints",
+        "ucb_scores"
+      ]
+    },
+    {
+      "name": "cvar_pareto_optimizer",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "input_fields": [
+        "candidate_plans",
+        "risk_aversion",
+        "seed"
+      ],
+      "output_fields": [
+        "pareto_ids",
+        "recommended_plan",
+        "cvar95"
+      ]
+    },
+    {
+      "name": "shapley_coalition_valuator",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "input_fields": [
+        "coalition_payoffs"
+      ],
+      "output_fields": [
+        "shapley_values",
+        "efficiency_gap"
+      ]
+    },
+    {
+      "name": "mondrian_conformal_calibrator",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "input_fields": [
+        "plan_scores",
+        "alpha"
+      ],
+      "output_fields": [
+        "conformal_prediction_set",
+        "empirical_coverage"
+      ]
+    },
+    {
+      "name": "zero_leak_envelope_inspector",
+      "transport": "inproc-guard",
+      "deterministic": true,
+      "input_fields": [
+        "a2a_envelopes",
+        "vault_secrets"
+      ],
+      "output_fields": [
+        "leaked_bytes",
+        "passed"
+      ]
+    },
+    {
+      "name": "sha256_merkle_tree_sealer",
+      "transport": "webcrypto-sha256",
+      "deterministic": true,
+      "input_fields": [
+        "a2a_envelopes"
+      ],
+      "output_fields": [
+        "leaf_hashes",
+        "merkle_root"
+      ]
+    }
+  ]
+}

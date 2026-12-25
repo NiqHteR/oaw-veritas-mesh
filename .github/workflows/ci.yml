@@ -1,0 +1,26 @@
+name: OAW-VERITAS v1.1 - 32 Unit Tests, OAWP-1.0 JSON Schema and Pages Audit
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  verify-open-agentic-web-mesh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout MIT Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 32-Test OAWP-1.0 Schema, Symlink Guard, Sly-Data, CVaR-Pareto and Merkle Suite
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+
+      - name: Run CLI 160-Episode Quantitative Benchmark Check
+        run: PYTHONPATH=src python scripts/run_oaw_cli.py --benchmark

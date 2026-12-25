@@ -1,0 +1,51 @@
+{
+  "benchmark_version": "OAW-VERITAS-BENCH-1.1",
+  "domain_count": 4,
+  "total_episodes": 160,
+  "fault_injected_episodes": 120,
+  "schema_pass_count": 160,
+  "merkle_pass_count": 160,
+  "sly_zero_leak_pass_count": 160,
+  "mesh_fault_healed_count": 120,
+  "static_baseline_survived_count": 12,
+  "schema_compliance_rate_pct": 100.0,
+  "merkle_verification_rate_pct": 100.0,
+  "sly_data_zero_leak_rate_pct": 100.0,
+  "sla_adherence_rate_pct": 100.0,
+  "conformal_empirical_coverage_pct": 100.0,
+  "self_healing_recovery_rate_pct": 100.0,
+  "static_single_agent_fault_survival_pct": 10.0,
+  "mean_pareto_utility_lift_pct": 39.89,
+  "mean_episode_cost_usd": 0.052,
+  "mean_episode_latency_ms": 921,
+  "per_domain_summary": {
+    "supply_chain_resilience": {
+      "episodes": 40,
+      "mean_utility_lift_pct": 38.8,
+      "fault_recovery_count": 30,
+      "fault_total_count": 30,
+      "fault_recovery_rate_pct": 100.0
+    },
+    "finops_cloud_arbitrage": {
+      "episodes": 40,
+      "mean_utility_lift_pct": 41.59,
+      "fault_recovery_count": 30,
+      "fault_total_count": 30,
+      "fault_recovery_rate_pct": 100.0
+    },
+    "clinical_regulatory_procurement": {
+      "episodes": 40,
+      "mean_utility_lift_pct": 31.64,
+      "fault_recovery_count": 30,
+      "fault_total_count": 30,
+      "fault_recovery_rate_pct": 100.0
+    },
+    "urban_water_climate_resilience": {
+      "episodes": 40,
+      "mean_utility_lift_pct": 47.54,
+      "fault_recovery_count": 30,
+      "fault_total_count": 30,
+      "fault_recovery_rate_pct": 100.0
+    }
+  }
+}
