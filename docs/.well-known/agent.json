@@ -2,7 +2,7 @@
   "agent_card_version": "A2A-1.0",
   "protocol": "OAWP-1.0",
   "id": "oaw-veritas-open-web-mesh",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "name": "OAW-VERITAS Verifiable Multi-Agent Open Web Mesh",
   "description": "Browser-native and Python-isomorphic declarative multi-agent mesh featuring .json network schemas, LinUCB .well-known discovery, Sly-Data zero-leak isolation, Monte Carlo CVaR95 Pareto optimization, self-healing Byzantine failover, and SHA-256 Merkle receipts.",
   "license": "MIT",

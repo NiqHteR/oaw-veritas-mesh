@@ -10,7 +10,7 @@
   "members": [
     {
       "domain": "supply_chain_resilience",
-      "network_id": "oaw-veritas-supply-chain-v1.1",
+      "network_id": "oaw-veritas-supply-chain-v1.3",
       "selected_plan": "P4_HYBRID_IZMIR_GDANSK_CORRIDOR",
       "utility_lift_pct": 38.03,
       "surplus_gain": 131.1093,
@@ -22,7 +22,7 @@
     },
     {
       "domain": "finops_cloud_arbitrage",
-      "network_id": "oaw-veritas-finops-arbitrage-v1.1",
+      "network_id": "oaw-veritas-finops-arbitrage-v1.3",
       "selected_plan": "F1_NORDIC_CHECKPOINT_HYBRID",
       "utility_lift_pct": 42.29,
       "surplus_gain": 82.5542,
@@ -34,7 +34,7 @@
     },
     {
       "domain": "clinical_regulatory_procurement",
-      "network_id": "oaw-veritas-clinical-compliance-v1.1",
+      "network_id": "oaw-veritas-clinical-compliance-v1.3",
       "selected_plan": "C3_REGIONAL_BUFFER_MICRODEPOT",
       "utility_lift_pct": 29.79,
       "surplus_gain": 55.8899,
@@ -46,7 +46,7 @@
     },
     {
       "domain": "urban_water_climate_resilience",
-      "network_id": "oaw-veritas-urban-water-climate-v1.1",
+      "network_id": "oaw-veritas-urban-water-climate-v1.3",
       "selected_plan": "W1_SOLAR_AQUIFER_PRESSURE_OPT",
       "utility_lift_pct": 50.17,
       "surplus_gain": 84.0062,

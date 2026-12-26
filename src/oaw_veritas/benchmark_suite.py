@@ -78,7 +78,7 @@ def run_multi_domain_benchmark(manifests_by_domain: Dict[str, Dict[str, object]]
         }
 
     return {
-        "benchmark_version": "OAW-VERITAS-BENCH-1.1",
+        "benchmark_version": "OAW-VERITAS-BENCH-1.3",
         "domain_count": len(domains),
         "total_episodes": total_eps,
         "fault_injected_episodes": fault_eps,

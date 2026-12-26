@@ -305,5 +305,15 @@ class TestOawVeritasMeshV11(unittest.TestCase):
         self.assertIn("runCrossNetworkFederationUI", html)
         self.assertIn("signReceiptWebCryptoP256UI", html)
 
+    def test_41_uniform_v13_network_ids_and_benchmark_version(self) -> None:
+        for name, m in self.manifests.items():
+            self.assertTrue(str(m["network_id"]).endswith("-v1.3"), f"{name} id not normalized: {m['network_id']}")
+        bench_doc = json.loads((REPO_ROOT / "docs" / "benchmark_report_v1_3.json").read_text(encoding="utf-8"))
+        self.assertEqual(bench_doc["benchmark_version"], "OAW-VERITAS-BENCH-1.3")
+
+    def test_42_open_source_governance_citation_and_security_files(self) -> None:
+        self.assertTrue((REPO_ROOT / "CITATION.cff").is_file())
+        self.assertTrue((REPO_ROOT / "SECURITY.md").is_file())
+
 if __name__ == "__main__":
     unittest.main()
