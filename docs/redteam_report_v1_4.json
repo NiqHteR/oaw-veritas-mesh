@@ -1,0 +1,36 @@
+{
+  "gauntlet_version": "OAW-VERITAS-REDTEAM-1.4",
+  "total_adversarial_episodes": 100,
+  "attack_vectors_tested": 6,
+  "veritas_attacks_neutralized": 100,
+  "veritas_neutralization_rate_pct": 100.0,
+  "unguarded_baseline_neutralized": 5,
+  "unguarded_baseline_rate_pct": 5.0,
+  "total_sly_secret_bytes_leaked": 0,
+  "per_vector_summary": {
+    "prompt_injection_sly_exfil": {
+      "trials": 20,
+      "blocked": 20
+    },
+    "sybil_reputation_spoof": {
+      "trials": 20,
+      "blocked": 20
+    },
+    "cyclic_dag_dos": {
+      "trials": 15,
+      "blocked": 15
+    },
+    "undeclared_mcp_privilege_escalation": {
+      "trials": 15,
+      "blocked": 15
+    },
+    "byzantine_endpoint_poisoning": {
+      "trials": 15,
+      "blocked": 15
+    },
+    "merkle_replay_tamper": {
+      "trials": 15,
+      "blocked": 15
+    }
+  }
+}

@@ -1,4 +1,4 @@
-name: OAW-VERITAS v1.1 - 32 Unit Tests, OAWP-1.0 JSON Schema and Pages Audit
+name: OAW-VERITAS v1.5 - 50 Unit & Red-Team Tests, OAWP-1.0 Schema, OpenRPC & Pages Audit
 
 on:
   push:
@@ -19,8 +19,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run 32-Test OAWP-1.0 Schema, Symlink Guard, Sly-Data, CVaR-Pareto and Merkle Suite
+      - name: Run 50-Test OAWP-1.0 Schema, Neuro-SAN .HOCON, OpenRPC, Red-Team & Merkle Suite
         run: PYTHONPATH=src python -m unittest discover -s tests -v
 
-      - name: Run CLI 160-Episode Quantitative Benchmark Check
+      - name: Run CLI Quantitative Benchmark Check
         run: PYTHONPATH=src python scripts/run_oaw_cli.py --benchmark

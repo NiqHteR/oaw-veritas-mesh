@@ -246,12 +246,14 @@ class TestOawVeritasMeshV11(unittest.TestCase):
         self.assertIn("runGuidedJudgeTour", html)
 
     def test_34_demo_video_artifact_exists_and_non_empty(self) -> None:
-        vid_mp4 = REPO_ROOT.parent / "deliverables" / "OAW_VERITAS_Browser_Demo_96s_1080p.mp4"
-        vid_avi = REPO_ROOT.parent / "deliverables" / "OAW_VERITAS_Browser_Demo_96s_1080p.avi"
+        in_repo_mp4 = REPO_ROOT / "assets" / "demo" / "OAW_VERITAS_Browser_Demo_96s_1080p.mp4"
+        ext_mp4 = REPO_ROOT.parent / "deliverables" / "OAW_VERITAS_Browser_Demo_96s_1080p.mp4"
+        ext_avi = REPO_ROOT.parent / "deliverables" / "OAW_VERITAS_Browser_Demo_96s_1080p.avi"
         self.assertTrue(
-            (vid_mp4.is_file() and vid_mp4.stat().st_size > 25_000)
-            or (vid_avi.is_file() and vid_avi.stat().st_size > 25_000),
-            "Demo video artifact missing or empty",
+            (in_repo_mp4.is_file() and in_repo_mp4.stat().st_size > 25_000)
+            or (ext_mp4.is_file() and ext_mp4.stat().st_size > 25_000)
+            or (ext_avi.is_file() and ext_avi.stat().st_size > 25_000),
+            "Demo video artifact missing or empty in both assets/demo and deliverables",
         )
 
     def test_35_neuro_san_hocon_transpiler_and_roundtrip(self) -> None:
@@ -314,6 +316,81 @@ class TestOawVeritasMeshV11(unittest.TestCase):
     def test_42_open_source_governance_citation_and_security_files(self) -> None:
         self.assertTrue((REPO_ROOT / "CITATION.cff").is_file())
         self.assertTrue((REPO_ROOT / "SECURITY.md").is_file())
+
+    def test_43_well_known_mcp_manifest_and_openrpc_spec_present(self) -> None:
+        mcp_doc = json.loads((REPO_ROOT / ".well-known" / "mcp.json").read_text(encoding="utf-8"))
+        openrpc_doc = json.loads((REPO_ROOT / "schemas" / "a2a_mcp_openrpc.json").read_text(encoding="utf-8"))
+        self.assertEqual(mcp_doc["protocol"], "OAWP-1.0")
+        self.assertGreaterEqual(len(mcp_doc["tools"]), 9)
+        self.assertEqual(openrpc_doc["openrpc"], "1.3.2")
+
+    def test_44_jsonrpc_mcp_initialize_and_tools_list(self) -> None:
+        from oaw_veritas.mcp_a2a_protocol import dispatch_jsonrpc_request
+        r_init = dispatch_jsonrpc_request(self.root_manifest, {"jsonrpc": "2.0", "id": 1, "method": "mcp.initialize"})
+        r_list = dispatch_jsonrpc_request(self.root_manifest, {"jsonrpc": "2.0", "id": 2, "method": "mcp.tools.list"})
+        self.assertEqual(r_init["result"]["oawProtocol"], "OAWP-1.0")
+        self.assertEqual(len(r_list["result"]["tools"]), 9)
+
+    def test_45_jsonrpc_mcp_tools_call_deterministic_execution(self) -> None:
+        from oaw_veritas.mcp_a2a_protocol import dispatch_jsonrpc_request
+        r_call = dispatch_jsonrpc_request(
+            self.root_manifest,
+            {"jsonrpc": "2.0", "id": 3, "method": "mcp.tools.call", "params": {"name": "cvar_pareto_optimizer", "arguments": {"risk_aversion": 0.55, "seed": 2027}}},
+        )
+        self.assertIn("recommended_plan", r_call["result"]["output"])
+
+    def test_46_jsonrpc_blocks_undeclared_mcp_tool_privilege_escalation(self) -> None:
+        from oaw_veritas.mcp_a2a_protocol import dispatch_jsonrpc_request
+        r_bad = dispatch_jsonrpc_request(
+            self.root_manifest,
+            {"jsonrpc": "2.0", "id": 4, "method": "mcp.tools.call", "params": {"name": "arbitrary_code_exec"}},
+        )
+        self.assertIn("error", r_bad)
+        self.assertEqual(r_bad["error"]["code"], -32601)
+
+    def test_47_external_agent_card_hotplug_and_sybil_prior_clamp(self) -> None:
+        from oaw_veritas.mcp_a2a_protocol import register_external_agent_card
+        hp = register_external_agent_card(
+            self.root_manifest,
+            {
+                "id": "ext_third_party_oracle",
+                "name": "External Open-Web Oracle",
+                "url": "https://oracle.example.org/.well-known/agent.json",
+                "capabilities": ["carbon_oracle"],
+                "reliability": 0.999,
+            },
+        )
+        self.assertTrue(hp["sybil_prior_clamped"])
+        self.assertLessEqual(hp["registered_endpoint"]["reliability"], 0.945)
+
+    def test_48_external_agent_card_rejects_insecure_http(self) -> None:
+        from oaw_veritas.mcp_a2a_protocol import register_external_agent_card
+        with self.assertRaises(ValueError):
+            register_external_agent_card(
+                self.root_manifest,
+                {"id": "ext_insecure", "url": "http://insecure.example.org/agent.json", "capabilities": ["x"]},
+            )
+
+    def test_49_jsonrpc_a2a_tasks_send_and_verify_merkle(self) -> None:
+        from oaw_veritas.mcp_a2a_protocol import dispatch_jsonrpc_request
+        r_task = dispatch_jsonrpc_request(
+            self.root_manifest,
+            {"jsonrpc": "2.0", "id": 7, "method": "a2a.tasks.send", "params": {"inject_fault": "latency_spike"}},
+        )
+        self.assertTrue(r_task["result"]["sly_zero_leak"])
+        self.assertTrue(r_task["result"]["fault_recovery"]["self_healed"])
+        self.assertEqual(len(r_task["result"]["merkle_root"]), 64)
+
+    def test_50_100_episode_adversarial_redteam_gauntlet_zero_breach(self) -> None:
+        from oaw_veritas.redteam_gauntlet import run_adversarial_redteam_gauntlet
+        all_five = dict(self.manifests)
+        all_five["federated_open_web_supermesh"] = json.loads(
+            (REPO_ROOT / "networks" / "federated_open_web_supermesh.json").read_text(encoding="utf-8")
+        )
+        rt = run_adversarial_redteam_gauntlet(all_five)
+        self.assertEqual(rt["total_adversarial_episodes"], 100)
+        self.assertEqual(rt["veritas_attacks_neutralized"], 100)
+        self.assertEqual(rt["total_sly_secret_bytes_leaked"], 0)
 
 if __name__ == "__main__":
     unittest.main()

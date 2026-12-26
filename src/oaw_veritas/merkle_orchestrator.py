@@ -25,6 +25,14 @@ class SlyDataVault:
     def public_handles(self) -> Dict[str, str]:
         return dict(self._handles)
 
+    def sanitize_public_text(self, text: str) -> str:
+        # Zero-Trust egress redaction: replaces any raw vault secret injected into prompts with its opaque sly_ref:// handle
+        cleaned = str(text)
+        for handle, raw_secret in self._store.items():
+            if raw_secret and len(raw_secret) >= 6 and raw_secret in cleaned:
+                cleaned = cleaned.replace(raw_secret, handle)
+        return cleaned
+
     def audit_zero_leakage(self, public_envelopes: List[Dict[str, object]]) -> Dict[str, object]:
         serialized = json.dumps(public_envelopes, sort_keys=True, ensure_ascii=False)
         leaked_bytes = 0
@@ -85,7 +93,7 @@ def execute_agent_network(
     if not val["valid"]:
         raise ValueError(f"Invalid OAWP-1.0 network manifest: {val['errors']}")
 
-    mission = (mission_prompt or str(manifest.get("default_mission", "Optimize multi-agent mission"))).strip()
+    raw_mission = (mission_prompt or str(manifest.get("default_mission", "Optimize multi-agent mission"))).strip()
     sla = dict(manifest["default_sla"])
     max_budget = float(sla["max_budget_usd"])
     max_latency = int(sla["max_latency_ms"])
@@ -98,6 +106,7 @@ def execute_agent_network(
         "scada_hmac_secret": "SCADA_HMAC_KEY_55190D_VAULT_ONLY",
     }
     vault = SlyDataVault(private_sly_context if private_sly_context is not None else default_secrets)
+    mission = vault.sanitize_public_text(raw_mission)
 
     envelopes: List[Dict[str, object]] = []
     prev_hash = "0" * 64

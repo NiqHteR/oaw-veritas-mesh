@@ -17,3 +17,5 @@
 - Federated 4-Domain Nash Super-Mesh: https://niqhter.github.io/oaw-veritas-mesh/networks/federated_open_web_supermesh.json
 - Cognizant Neuro-SAN .HOCON Master Registry: https://niqhter.github.io/oaw-veritas-mesh/registries/manifest.hocon
 - Well-Known ECDSA P-256 Public JWKS: https://niqhter.github.io/oaw-veritas-mesh/.well-known/jwks.json
+- Well-Known Deterministic MCP Hub Manifest: https://niqhter.github.io/oaw-veritas-mesh/.well-known/mcp.json
+- OpenRPC 1.3.2 A2A & MCP JSON-RPC Specification: https://niqhter.github.io/oaw-veritas-mesh/schemas/a2a_mcp_openrpc.json

@@ -1,0 +1,225 @@
+{
+  "mcp_version": "2025-11-05",
+  "protocol": "OAWP-1.0",
+  "server_name": "oaw-veritas-deterministic-mcp-hub",
+  "version": "1.4.0",
+  "public_url": "https://niqhter.github.io/oaw-veritas-mesh/",
+  "openrpc_spec_url": "https://niqhter.github.io/oaw-veritas-mesh/schemas/a2a_mcp_openrpc.json",
+  "agent_card_url": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json",
+  "sly_data_isolation": "opaque_capability_handle",
+  "tools": [
+    {
+      "name": "sly_data_handle_mint",
+      "transport": "inproc-vault",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "private_payload"
+        ],
+        "properties": {
+          "private_payload": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "opaque_handle",
+        "redacted_keys_count"
+      ]
+    },
+    {
+      "name": "dag_topological_planner",
+      "transport": "inproc-jsonrpc",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "mission_text",
+          "sla"
+        ],
+        "properties": {
+          "mission_text": {
+            "type": "string"
+          },
+          "sla": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "ordered_stages",
+        "budget_split"
+      ]
+    },
+    {
+      "name": "well_known_manifest_verifier",
+      "transport": "https-json",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "endpoint_url",
+          "schema_id"
+        ],
+        "properties": {
+          "endpoint_url": {
+            "type": "string"
+          },
+          "schema_id": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "schema_valid",
+        "capabilities"
+      ]
+    },
+    {
+      "name": "linucb_endpoint_scorer",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "context_vec",
+          "endpoints",
+          "alpha_ucb"
+        ],
+        "properties": {
+          "context_vec": {
+            "type": "string"
+          },
+          "endpoints": {
+            "type": "string"
+          },
+          "alpha_ucb": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "ranked_endpoints",
+        "ucb_scores"
+      ]
+    },
+    {
+      "name": "cvar_pareto_optimizer",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "candidate_plans",
+          "risk_aversion",
+          "seed"
+        ],
+        "properties": {
+          "candidate_plans": {
+            "type": "string"
+          },
+          "risk_aversion": {
+            "type": "string"
+          },
+          "seed": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "pareto_ids",
+        "recommended_plan",
+        "cvar95"
+      ]
+    },
+    {
+      "name": "shapley_coalition_valuator",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "coalition_payoffs"
+        ],
+        "properties": {
+          "coalition_payoffs": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "shapley_values",
+        "efficiency_gap"
+      ]
+    },
+    {
+      "name": "mondrian_conformal_calibrator",
+      "transport": "inproc-math",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "plan_scores",
+          "alpha"
+        ],
+        "properties": {
+          "plan_scores": {
+            "type": "string"
+          },
+          "alpha": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "conformal_prediction_set",
+        "empirical_coverage"
+      ]
+    },
+    {
+      "name": "zero_leak_envelope_inspector",
+      "transport": "inproc-guard",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "a2a_envelopes",
+          "vault_secrets"
+        ],
+        "properties": {
+          "a2a_envelopes": {
+            "type": "string"
+          },
+          "vault_secrets": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "leaked_bytes",
+        "passed"
+      ]
+    },
+    {
+      "name": "sha256_merkle_tree_sealer",
+      "transport": "webcrypto-sha256",
+      "deterministic": true,
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "a2a_envelopes"
+        ],
+        "properties": {
+          "a2a_envelopes": {
+            "type": "string"
+          }
+        }
+      },
+      "outputFields": [
+        "leaf_hashes",
+        "merkle_root"
+      ]
+    }
+  ]
+}

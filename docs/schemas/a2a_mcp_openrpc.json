@@ -1,0 +1,138 @@
+{
+  "openrpc": "1.3.2",
+  "protocol": "OAWP-1.0",
+  "info": {
+    "title": "OAW-VERITAS Open Agentic Web A2A & MCP JSON-RPC 2.0 Specification",
+    "version": "1.4.0",
+    "license": {
+      "name": "MIT"
+    },
+    "description": "Executable JSON-RPC 2.0 interface uniting A2A task orchestration, dynamic .well-known agent hot-plugging, and deterministic MCP tool invocations."
+  },
+  "servers": [
+    {
+      "name": "GitHubPagesBrowserRuntime",
+      "url": "https://niqhter.github.io/oaw-veritas-mesh/"
+    }
+  ],
+  "methods": [
+    {
+      "name": "mcp.initialize",
+      "summary": "Negotiates OAWP-1.0 MCP protocol version and deterministic capabilities.",
+      "params": [],
+      "result": {
+        "name": "InitResult",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "name": "mcp.tools.list",
+      "summary": "Lists all deterministic MCP tool contracts declared in the active .json network.",
+      "params": [],
+      "result": {
+        "name": "ToolsList",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "name": "mcp.tools.call",
+      "summary": "Executes a named deterministic MCP tool under Sly-Data isolation.",
+      "params": [
+        {
+          "name": "name",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "arguments",
+          "schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "name": "ToolCallResult",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "name": "a2a.agent.hotplug",
+      "summary": "Validates and hot-plugs an external 3rd-party .well-known Agent Card into the discovery pool.",
+      "params": [
+        {
+          "name": "agent_card",
+          "schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "result": {
+        "name": "HotPlugResult",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "name": "a2a.tasks.send",
+      "summary": "Executes a multi-agent mission across the declarative .json DAG and returns a JWS-signed SHA-256 Merkle receipt.",
+      "params": [
+        {
+          "name": "mission",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "risk_aversion",
+          "schema": {
+            "type": "number"
+          }
+        },
+        {
+          "name": "inject_fault",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "TaskReceipt",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "name": "a2a.tasks.verify_merkle",
+      "summary": "Cryptographically verifies a 5-hop A2A JSON-RPC trace against an expected SHA-256 Merkle root.",
+      "params": [
+        {
+          "name": "envelopes",
+          "schema": {
+            "type": "array"
+          }
+        },
+        {
+          "name": "expected_merkle_root",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "VerifyResult",
+        "schema": {
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

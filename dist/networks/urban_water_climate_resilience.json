@@ -10,7 +10,7 @@
   "network_id": "oaw-veritas-urban-water-climate-v1.3",
   "name": "OAW-VERITAS Municipal Water-Grid, Zero-Waste & Climate Adaptation Mesh",
   "domain": "urban_water_climate_resilience",
-  "version": "1.3.1",
+  "version": "1.5.1",
   "license": "MIT",
   "public_web_url": "https://niqhter.github.io/oaw-veritas-mesh/",
   "repository_url": "https://github.com/NiqHteR/oaw-veritas-mesh",

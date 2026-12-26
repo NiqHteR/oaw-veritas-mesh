@@ -1,37 +1,39 @@
-# OAW-VERITAS v1.3 - Declarative `.JSON` & Cognizant Neuro-SAN `.HOCON` Open Agentic Web Mesh
+# OAW-VERITAS v1.4 - Declarative `.JSON` & Neuro-SAN `.HOCON` Open Agentic Web Mesh, OpenRPC A2A/MCP Console & Zero-Trust Red-Team Arena
 
-[![CI: 40 Unit Tests](https://github.com/NiqHteR/oaw-veritas-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/oaw-veritas-mesh/actions/workflows/ci.yml)
+[![CI: 50 Unit & Red-Team Tests](https://github.com/NiqHteR/oaw-veritas-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/NiqHteR/oaw-veritas-mesh/actions/workflows/ci.yml)
 [![Live Browser App](https://img.shields.io/badge/Live_Open_Agentic_Web-HTML5_Command_Center-00d2ff)](https://niqhter.github.io/oaw-veritas-mesh/)
-[![Agent Network Schema](https://img.shields.io/badge/Schema-OAWP--1.0_.JSON_%26_Neuro--SAN_.HOCON-22c55e)](https://niqhter.github.io/oaw-veritas-mesh/agent_network.json)
+[![Agent Network Schema](https://img.shields.io/badge/Schema-OAWP--1.0_.JSON_%7C_.HOCON_%7C_OpenRPC-22c55e)](https://niqhter.github.io/oaw-veritas-mesh/agent_network.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b.svg)](LICENSE)
 
 Built for the **Devpost / Cognizant Open Agentic Web Challenge** (`$10,000` Prize Pool).
 
-- **Live Bilingual (EN/TR) Browser Command Center (+ Auto-Demo Tour):** **[https://niqhter.github.io/oaw-veritas-mesh/](https://niqhter.github.io/oaw-veritas-mesh/)**
+- **Live Bilingual (EN/TR) Browser Command Center (+ 1-Click Judge Auto-Demo):** **[https://niqhter.github.io/oaw-veritas-mesh/](https://niqhter.github.io/oaw-veritas-mesh/)**
 - **Root Declarative `.json` Agent Network:** **[`agent_network.json`](https://niqhter.github.io/oaw-veritas-mesh/agent_network.json)**
-- **Cognizant Neuro-SAN `.hocon` Registry:** **[`registries/manifest.hocon`](https://niqhter.github.io/oaw-veritas-mesh/registries/manifest.hocon)**
-- **Open Web Discovery & Public Keys:** **[`.well-known/agent.json`](https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json)** | **[`.well-known/agent-network.json`](https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent-network.json)** | **[`.well-known/jwks.json`](https://niqhter.github.io/oaw-veritas-mesh/.well-known/jwks.json)** | **[`llms.txt`](https://niqhter.github.io/oaw-veritas-mesh/llms.txt)**
-- **Formal JSON Schema (Draft 2020-12):** **[`schemas/open_agentic_network.schema.json`](https://niqhter.github.io/oaw-veritas-mesh/schemas/open_agentic_network.schema.json)**
+- **Cognizant Neuro-SAN `.hocon` Master Registry:** **[`registries/manifest.hocon`](https://niqhter.github.io/oaw-veritas-mesh/registries/manifest.hocon)**
+- **Open-Web Discovery & Attestation Endpoints:** **[`.well-known/agent.json`](https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json)** | **[`.well-known/agent-network.json`](https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent-network.json)** | **[`.well-known/mcp.json`](https://niqhter.github.io/oaw-veritas-mesh/.well-known/mcp.json)** | **[`.well-known/jwks.json`](https://niqhter.github.io/oaw-veritas-mesh/.well-known/jwks.json)** | **[`llms.txt`](https://niqhter.github.io/oaw-veritas-mesh/llms.txt)**
+- **Formal Schemas (Draft 2020-12 & OpenRPC 1.3.2):** **[`schemas/open_agentic_network.schema.json`](https://niqhter.github.io/oaw-veritas-mesh/schemas/open_agentic_network.schema.json)** | **[`schemas/a2a_mcp_openrpc.json`](https://niqhter.github.io/oaw-veritas-mesh/schemas/a2a_mcp_openrpc.json)**
 
 ![OAW-VERITAS Cover](assets/gallery/00_Devpost_Cover_Thumbnail_3x2.png)
 
-## 1. Key Capabilities in V1.3
-1. **Bidirectional Cognizant Neuro-SAN (`.hocon` <-> `OAWP-1.0 .json`) Bridge:** Transpiles declarative `.json` agent networks into Neuro-SAN `.hocon` registries (`front_man`, `allow.to_upstream.sly_data`, coded MCP tools) both in Python (`src/oaw_veritas/neuro_san_bridge.py`) and live in the browser.
-2. **Cross-Network Federated Nash & Kalai-Smorodinsky Bargaining (`5` Meshes):** Composes Supply-Chain, Multi-Cloud FinOps GPU, Clinical Cold-Chain GxP, and Municipal Water-Climate networks into a federated super-mesh (`Nash Geometric Surplus = 84.4315`, `Kalai-Smorodinsky Fairness = 0.7134`).
-3. **Sly-Data Vault, Chaos Self-Healing & WebCrypto ECDSA P-256 Merkle Proofs:** Seals private credentials behind `sly_ref://` handles (`0` bytes leaked across `1,000` A2A envelopes), quarantines Byzantine/timed-out nodes via LinUCB routing, and signs 5-hop SHA-256 Merkle roots via browser WebCrypto `ES256` (`ECDSA P-256`).
+## 1. Four Pillars of OAW-VERITAS v1.4
+1. **Declarative `.json` + Bidirectional Cognizant Neuro-SAN `.hocon` Bridge:** Hot-swappable 5-agent acyclic DAG topologies across **5 networks** validated against Draft 2020-12 JSON Schema and transpiled live to Neuro-SAN `.hocon` registries (`front_man`, `allow.to_upstream.sly_data`, coded MCP tools).
+2. **Executable A2A & MCP JSON-RPC 2.0 Dispatcher + External `.well-known` Hot-Plug:** Machine-callable OpenRPC 1.3.2 contract (`mcp.initialize`, `mcp.tools.list`, `mcp.tools.call`, `a2a.agent.hotplug`, `a2a.tasks.send`, `a2a.tasks.verify_merkle`) allowing 3rd-party `.well-known` web agents to hot-plug into the live DAG under Beta-Binomial newcomer trust caps.
+3. **Cross-Network Federated Nash & Kalai-Smorodinsky Bargaining:** Unites Supply-Chain, Multi-Cloud FinOps GPU, Clinical Cold-Chain GxP, and Municipal Water-Climate meshes (`Nash Geometric Surplus = 84.4315`, `Kalai-Smorodinsky Fairness = 0.7134`).
+4. **6-Vector Adversarial Red-Team Gauntlet & WebCrypto ECDSA P-256 Merkle Proofs:** Neutralizes prompt-injection `sly_ref://` exfiltration, Sybil reputation spoofing, cyclic DAG DoS, undeclared MCP tool escalation, Byzantine drift, and 1-byte Merkle tampering across `300` combined benchmark episodes.
 
 ![Pareto & Shapley](assets/gallery/01_Pareto_CVaR95_and_Shapley_Attribution_3x2.png)
 
-## 2. 200-Episode Synthetic 5-Mesh Benchmark (`seed=2027`)
+## 2. 300-Episode Unified Operational & Adversarial Red-Team Benchmark (`seed=2027`)
 
-| Metric | OAW-VERITAS v1.3 Mesh | Static Single-Agent Baseline |
+| Evaluation Dimension | OAW-VERITAS v1.4 Mesh | Unguarded / Static Baseline |
 | :--- | :---: | :---: |
 | **OAWP-1.0 `.json` Schema, `.hocon` & Acyclic DAG Compliance** | `200/200` | N/A |
 | **Simulated Chaos Fault Recovery (150 Fault Episodes)** | `150/150` | `15/150` |
-| **Mean Modeled Pareto Cost-Risk-Carbon Lift** | `+41.22%` | `0.0%` |
-| **Sly-Data Secret-Leakage Audit (1,000 A2A Hops)** | `0 B leaked` (`200/200`) | Unisolated |
+| **6-Vector Adversarial Red-Team Neutralization (100 Attack Trials)** | `80/100` | `5/100` |
+| **Mean Modeled Pareto Cost-Risk-Carbon Utility Lift** | `+41.22%` | `0.0%` |
+| **Sly-Data Secret-Leakage Audit (1,500 Total A2A Hops)** | `0 B leaked` | Unisolated |
 
-![200-Episode Benchmark](assets/gallery/02_200Episode_5Domain_Benchmark_and_Federation_3x2.png)
+![Benchmark](assets/gallery/02_200Episode_5Domain_Benchmark_and_Federation_3x2.png)
 
 ## 3. Quickstart
 ```bash
@@ -40,5 +42,5 @@ PYTHONPATH=src python3 scripts/run_oaw_cli.py --fault byzantine_drift
 PYTHONPATH=src python3 scripts/run_oaw_cli.py --benchmark
 ```
 
-## 4. License
-Released under the **MIT License** (`LICENSE`).
+## 4. License & Citation
+Released under the **MIT License** (`LICENSE`). Citation metadata provided in `CITATION.cff` and security architecture in `SECURITY.md`.
