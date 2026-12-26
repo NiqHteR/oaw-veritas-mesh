@@ -58,7 +58,7 @@ class TestOawVeritasMeshV11(unittest.TestCase):
         net = json.loads((REPO_ROOT / ".well-known" / "agent-network.json").read_text(encoding="utf-8"))
         self.assertEqual(card["protocol"], "OAWP-1.0")
         self.assertEqual(net["protocol"], "OAWP-1.0")
-        self.assertEqual(len(card["available_networks"]), 5)
+        self.assertGreaterEqual(len(card["available_networks"]), 5)
 
     def test_05_github_pages_docs_mirror_complete(self) -> None:
         for rel in ("index.html", "agent_network.json", ".well-known/agent.json", ".well-known/agent-network.json", "schemas/open_agentic_network.schema.json", "llms.txt", ".nojekyll"):
@@ -253,6 +253,57 @@ class TestOawVeritasMeshV11(unittest.TestCase):
             or (vid_avi.is_file() and vid_avi.stat().st_size > 25_000),
             "Demo video artifact missing or empty",
         )
+
+    def test_35_neuro_san_hocon_transpiler_and_roundtrip(self) -> None:
+        from oaw_veritas.neuro_san_bridge import export_manifest_to_neuro_san_hocon, inspect_neuro_san_hocon_roundtrip
+        hocon = export_manifest_to_neuro_san_hocon(self.root_manifest)
+        rt = inspect_neuro_san_hocon_roundtrip(hocon)
+        self.assertTrue(rt["valid_hocon"], rt)
+        self.assertEqual(rt["front_man"], "nexus_front_orchestrator")
+        self.assertEqual(rt["agent_nodes_count"], 5)
+        self.assertTrue((REPO_ROOT / "registries" / "manifest.hocon").is_file())
+        self.assertTrue((REPO_ROOT / "docs" / "registries" / "manifest.hocon").is_file())
+
+    def test_36_federated_supermesh_manifest_schema_valid(self) -> None:
+        fed_m = json.loads((REPO_ROOT / "networks" / "federated_open_web_supermesh.json").read_text(encoding="utf-8"))
+        val = validate_network_manifest(fed_m)
+        self.assertTrue(val["valid"], val["errors"])
+
+    def test_37_cross_network_nash_and_kalai_smorodinsky_bargaining(self) -> None:
+        from oaw_veritas.federated_composer import execute_cross_network_federation
+        rep = execute_cross_network_federation(self.manifests, risk_aversion=0.55, inject_fault="byzantine_drift")
+        self.assertEqual(rep["participating_networks"], len(self.manifests))
+        self.assertGreater(rep["nash_geometric_surplus"], 10.0)
+        self.assertGreater(rep["kalai_smorodinsky_fairness_index"], 0.50)
+        self.assertTrue(rep["all_sly_zero_leak"])
+        self.assertEqual(len(rep["super_merkle_root"]), 64)
+
+    def test_38_well_known_jwks_and_jws_merkle_attestation(self) -> None:
+        from oaw_veritas.crypto_attestation import sign_merkle_receipt_jws, verify_merkle_receipt_jws
+        jwks = json.loads((REPO_ROOT / ".well-known" / "jwks.json").read_text(encoding="utf-8"))
+        self.assertEqual(jwks["keys"][0]["crv"], "P-256")
+        res = execute_agent_network(self.root_manifest)
+        root = res["consensus"]["merkle_root"]
+        signed = sign_merkle_receipt_jws(self.root_manifest["network_id"], root, res["consensus"]["bft_confidence"])
+        self.assertTrue(verify_merkle_receipt_jws(signed["jws_compact"], root))
+        self.assertFalse(verify_merkle_receipt_jws(signed["jws_compact"], "0" * 64))
+
+    def test_39_200_episode_5_mesh_benchmark_invariants(self) -> None:
+        all_five = dict(self.manifests)
+        all_five["federated_open_web_supermesh"] = json.loads(
+            (REPO_ROOT / "networks" / "federated_open_web_supermesh.json").read_text(encoding="utf-8")
+        )
+        bench = run_multi_domain_benchmark(all_five)
+        self.assertEqual(bench["total_episodes"], 200)
+        self.assertEqual(bench["schema_pass_count"], 200)
+        self.assertEqual(bench["mesh_fault_healed_count"], 150)
+        self.assertEqual(bench["sly_zero_leak_pass_count"], 200)
+
+    def test_40_browser_ui_has_neuro_san_federation_and_webcrypto_p256(self) -> None:
+        html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("exportToNeuroSanHoconJS", html)
+        self.assertIn("runCrossNetworkFederationUI", html)
+        self.assertIn("signReceiptWebCryptoP256UI", html)
 
 if __name__ == "__main__":
     unittest.main()

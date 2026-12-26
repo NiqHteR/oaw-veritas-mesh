@@ -14,3 +14,6 @@
 - Multi-Cloud FinOps GPU Arbitrage: https://niqhter.github.io/oaw-veritas-mesh/networks/finops_cloud_arbitrage.json
 - Clinical Cold-Chain GxP Compliance: https://niqhter.github.io/oaw-veritas-mesh/networks/clinical_regulatory_procurement.json
 - Municipal Water-Grid & Climate Resilience: https://niqhter.github.io/oaw-veritas-mesh/networks/urban_water_climate_resilience.json
+- Federated 4-Domain Nash Super-Mesh: https://niqhter.github.io/oaw-veritas-mesh/networks/federated_open_web_supermesh.json
+- Cognizant Neuro-SAN .HOCON Master Registry: https://niqhter.github.io/oaw-veritas-mesh/registries/manifest.hocon
+- Well-Known ECDSA P-256 Public JWKS: https://niqhter.github.io/oaw-veritas-mesh/.well-known/jwks.json

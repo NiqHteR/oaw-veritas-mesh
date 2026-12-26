@@ -19,6 +19,7 @@ DOMAINS = (
     "finops_cloud_arbitrage",
     "clinical_regulatory_procurement",
     "urban_water_climate_resilience",
+    "federated_open_web_supermesh",
 )
 
 

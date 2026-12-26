@@ -1,0 +1,18 @@
+{
+  "protocol": "OAWP-1.0",
+  "issuer": "https://niqhter.github.io/oaw-veritas-mesh/",
+  "keys": [
+    {
+      "kty": "EC",
+      "crv": "P-256",
+      "use": "sig",
+      "alg": "ES256",
+      "kid": "oaw-veritas-p256-HE6WA7wl5xazcmSt",
+      "x": "sop1GfPVgdqgZHREuQZ3WsgmWOb8hrhu0MaBtC5MT_w",
+      "y": "YCQcx7QdtiCD0hUibXq6ukeygu8x4o6Msh685P7QATs",
+      "key_ops": [
+        "verify"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "agent_card_version": "A2A-1.0",
   "protocol": "OAWP-1.0",
   "id": "oaw-veritas-open-web-mesh",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "name": "OAW-VERITAS Verifiable Multi-Agent Open Web Mesh",
   "description": "Browser-native and Python-isomorphic declarative multi-agent mesh featuring .json network schemas, LinUCB .well-known discovery, Sly-Data zero-leak isolation, Monte Carlo CVaR95 Pareto optimization, self-healing Byzantine failover, and SHA-256 Merkle receipts.",
   "license": "MIT",
@@ -22,13 +22,19 @@
     "interactive_tamper_detection_test": true,
     "live_well_known_self_discovery": true,
     "autonomous_chaos_failover": true,
-    "bilingual_tr_en_interface": true
+    "bilingual_tr_en_interface": true,
+    "cognizant_neuro_san_hocon_bridge": true,
+    "cross_network_nash_federation": true,
+    "webcrypto_ecdsa_p256_jws": true
   },
   "available_networks": [
     "https://niqhter.github.io/oaw-veritas-mesh/agent_network.json",
     "https://niqhter.github.io/oaw-veritas-mesh/networks/supply_chain_resilience.json",
     "https://niqhter.github.io/oaw-veritas-mesh/networks/finops_cloud_arbitrage.json",
     "https://niqhter.github.io/oaw-veritas-mesh/networks/clinical_regulatory_procurement.json",
-    "https://niqhter.github.io/oaw-veritas-mesh/networks/urban_water_climate_resilience.json"
-  ]
+    "https://niqhter.github.io/oaw-veritas-mesh/networks/urban_water_climate_resilience.json",
+    "https://niqhter.github.io/oaw-veritas-mesh/networks/federated_open_web_supermesh.json"
+  ],
+  "jwks_uri": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/jwks.json",
+  "neuro_san_registry_url": "https://niqhter.github.io/oaw-veritas-mesh/registries/manifest.hocon"
 }

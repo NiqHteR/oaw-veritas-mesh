@@ -1,0 +1,60 @@
+{
+  "protocol": "OAWP-1.0-FEDERATED",
+  "participating_networks": 4,
+  "nash_geometric_surplus": 84.4315,
+  "kalai_smorodinsky_fairness_index": 0.7134,
+  "mean_federated_lift_pct": 40.07,
+  "super_merkle_root": "037f8dc0d870ecb6032cccf1fae7a7125ed4d637b25c26c2b0e82ca93ca324e3",
+  "federation_commitment_sha256": "96f6a4d8a0df26069601be26515fe6cbde21e017b7074afa757e84b9278bbfdf",
+  "all_sly_zero_leak": true,
+  "members": [
+    {
+      "domain": "supply_chain_resilience",
+      "network_id": "oaw-veritas-supply-chain-v1.1",
+      "selected_plan": "P4_HYBRID_IZMIR_GDANSK_CORRIDOR",
+      "utility_lift_pct": 38.03,
+      "surplus_gain": 131.1093,
+      "kalai_ratio": 0.5799,
+      "merkle_root": "895a318b3d589b3805f4628f0cc12dea7deb9a3da5e1be7cb8fe9aff626181bb",
+      "self_healed": true,
+      "sly_zero_leak": true,
+      "sla_budget_share_pct": 37.08
+    },
+    {
+      "domain": "finops_cloud_arbitrage",
+      "network_id": "oaw-veritas-finops-arbitrage-v1.1",
+      "selected_plan": "F1_NORDIC_CHECKPOINT_HYBRID",
+      "utility_lift_pct": 42.29,
+      "surplus_gain": 82.5542,
+      "kalai_ratio": 0.6529,
+      "merkle_root": "0b0f60a948e24b81193064b4c6ec5ab2abc5a9f7c279d7644a6451f39db38eb2",
+      "self_healed": false,
+      "sly_zero_leak": true,
+      "sla_budget_share_pct": 23.35
+    },
+    {
+      "domain": "clinical_regulatory_procurement",
+      "network_id": "oaw-veritas-clinical-compliance-v1.1",
+      "selected_plan": "C3_REGIONAL_BUFFER_MICRODEPOT",
+      "utility_lift_pct": 29.79,
+      "surplus_gain": 55.8899,
+      "kalai_ratio": 0.5232,
+      "merkle_root": "f24054131d6161e696038ab5ab11634b3a48fec7c348b140a706418bd727275a",
+      "self_healed": false,
+      "sly_zero_leak": true,
+      "sla_budget_share_pct": 15.81
+    },
+    {
+      "domain": "urban_water_climate_resilience",
+      "network_id": "oaw-veritas-urban-water-climate-v1.1",
+      "selected_plan": "W1_SOLAR_AQUIFER_PRESSURE_OPT",
+      "utility_lift_pct": 50.17,
+      "surplus_gain": 84.0062,
+      "kalai_ratio": 0.7334,
+      "merkle_root": "eb8ed9aca07b7e1b8547a7e5c647c18385a5046235a2a502e574a971d74bf2f2",
+      "self_healed": false,
+      "sly_zero_leak": true,
+      "sla_budget_share_pct": 23.76
+    }
+  ]
+}
