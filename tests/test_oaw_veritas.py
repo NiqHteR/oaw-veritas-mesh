@@ -241,5 +241,18 @@ class TestOawVeritasMeshV11(unittest.TestCase):
         self.assertTrue(res["sly_data_audit"]["passed"])
 
 
+    def test_33_guided_judge_tour_present_in_html(self) -> None:
+        html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("runGuidedJudgeTour", html)
+
+    def test_34_demo_video_artifact_exists_and_non_empty(self) -> None:
+        vid_mp4 = REPO_ROOT.parent / "deliverables" / "OAW_VERITAS_Browser_Demo_96s_1080p.mp4"
+        vid_avi = REPO_ROOT.parent / "deliverables" / "OAW_VERITAS_Browser_Demo_96s_1080p.avi"
+        self.assertTrue(
+            (vid_mp4.is_file() and vid_mp4.stat().st_size > 25_000)
+            or (vid_avi.is_file() and vid_avi.stat().st_size > 25_000),
+            "Demo video artifact missing or empty",
+        )
+
 if __name__ == "__main__":
     unittest.main()

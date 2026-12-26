@@ -53,7 +53,7 @@
     .ctrl label { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
     .ctrl input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .mission-bar {
-      display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 8px; margin-bottom: 13px; align-items: center;
+      display: grid; grid-template-columns: 1fr auto auto auto auto auto; gap: 8px; margin-bottom: 13px; align-items: center;
     }
     @media (max-width: 1050px) { .mission-bar { grid-template-columns: 1fr 1fr; } }
     .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; margin-bottom: 13px; }
@@ -141,6 +141,7 @@
   <div class="mission-bar">
     <input type="text" id="missionInput" placeholder="Dogal dilde cok-ajanli gorev girin / Enter custom multi-agent mission..." />
     <button class="primary" id="btnRun" onclick="runAgenticMesh()">Cok-Ajanli Agi Calistir</button>
+    <button id="btnTour" style="border-color:#38bdf8;color:#67e8f9;" onclick="runGuidedJudgeTour()">&#9654; Otonom Juri Turu</button>
     <button class="success" id="btnVerify" onclick="verifyMerkleChainUI()">SHA-256 Merkle Dogrula</button>
     <button id="btnWellKnown" onclick="inspectLiveWellKnown()">.well-known Canli Kesif</button>
     <button id="btnExport" onclick="exportSignedBundle()">Imzali .JSON Indir</button>
@@ -725,6 +726,51 @@
         }
       } catch (_) {}
       box.textContent = '[YEREL DOSYA MODU - GOMULU .WELL-KNOWN A2A AGENT CARD] ' + JSON.stringify(OAW_BOOT.agent_card, null, 2);
+    }
+
+    
+    let AUTO_TOUR_RUNNING = false;
+    async function runGuidedJudgeTour() {
+      if (AUTO_TOUR_RUNNING) return;
+      AUTO_TOUR_RUNNING = true;
+      const btn = document.getElementById('btnTour');
+      const origTxt = btn ? btn.textContent : 'Auto-Demo';
+      const pause = ms => new Promise(r => setTimeout(r, ms));
+      try {
+        if (btn) btn.textContent = UI_LANG === 'tr' ? 'Tur: 1/5 Temiz Tedarik Agi...' : 'Tour: 1/5 Supply-Chain Mesh...';
+        switchTab('decision', document.getElementById('tBtn1'));
+        document.getElementById('domainSel').value = 'supply_chain_resilience';
+        document.getElementById('faultSel').value = 'none';
+        resetEditorManifest();
+        await pause(1600);
+
+        if (btn) btn.textContent = UI_LANG === 'tr' ? 'Tur: 2/5 Kaos Bizans Oz-Iyilestirme...' : 'Tour: 2/5 Byzantine Self-Healing...';
+        document.getElementById('faultSel').value = 'byzantine_drift';
+        runAgenticMesh();
+        await pause(1900);
+
+        if (btn) btn.textContent = UI_LANG === 'tr' ? 'Tur: 3/5 Kentsel Su & Iklim Agi...' : 'Tour: 3/5 Water & Climate Hot-Swap...';
+        document.getElementById('faultSel').value = 'none';
+        document.getElementById('domainSel').value = 'urban_water_climate_resilience';
+        resetEditorManifest();
+        await pause(1600);
+
+        if (btn) btn.textContent = UI_LANG === 'tr' ? 'Tur: 4/5 SHA-256 Merkle & Kurcalama...' : 'Tour: 4/5 Merkle & 1-Byte Tamper...';
+        verifyMerkleChainUI();
+        await pause(1500);
+        simulateSingleByteTamperAttack();
+        await pause(1900);
+
+        if (btn) btn.textContent = UI_LANG === 'tr' ? 'Tur: 5/5 Canli .well-known Kesif...' : 'Tour: 5/5 Live .well-known Inspect...';
+        await inspectLiveWellKnown();
+        await pause(1400);
+        switchTab('decision', document.getElementById('tBtn1'));
+        document.getElementById('domainSel').value = 'supply_chain_resilience';
+        resetEditorManifest();
+      } finally {
+        if (btn) btn.textContent = origTxt;
+        AUTO_TOUR_RUNNING = false;
+      }
     }
 
     function exportSignedBundle() {
