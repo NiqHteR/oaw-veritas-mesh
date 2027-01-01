@@ -1,0 +1,183 @@
+{
+  "agent_card_version": "A2A-1.0",
+  "protocol": "OAWP-1.0",
+  "id": "oaw-veritas-open-web-mesh",
+  "version": "1.6.0",
+  "name": "OAW-VERITAS Verifiable Multi-Agent Open Web Mesh",
+  "description": "Browser-native and Python-isomorphic declarative multi-agent mesh featuring .json network schemas, LinUCB .well-known discovery, Sly-Data zero-leak isolation, Monte Carlo CVaR95 Pareto optimization, self-healing Byzantine failover, and SHA-256 Merkle receipts.",
+  "license": "MIT",
+  "url": "https://niqhter.github.io/oaw-veritas-mesh/",
+  "repository": "https://github.com/NiqHteR/oaw-veritas-mesh",
+  "manifest_url": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent-network.json",
+  "schema_url": "https://niqhter.github.io/oaw-veritas-mesh/schemas/open_agentic_network.schema.json",
+  "authentication": {
+    "default": "none_zero_friction_open_web",
+    "optional_byok": "ephemeral_bearer_in_memory_only"
+  },
+  "capabilities": {
+    "streaming_a2a_trace": true,
+    "declarative_json_hot_swap": true,
+    "sly_data_private_handles": true,
+    "cryptographic_sha256_merkle_receipts": true,
+    "interactive_tamper_detection_test": true,
+    "live_well_known_self_discovery": true,
+    "autonomous_chaos_failover": true,
+    "bilingual_tr_en_interface": true,
+    "cognizant_neuro_san_hocon_bridge": true,
+    "cross_network_nash_federation": true,
+    "webcrypto_ecdsa_p256_jws": true,
+    "executable_openrpc_a2a_mcp": true,
+    "dynamic_external_agent_hotplug": true,
+    "adversarial_redteam_verified": true,
+    "explicit_visitor_consent_peer_federation": true
+  },
+  "available_networks": [
+    "https://niqhter.github.io/oaw-veritas-mesh/agent_network.json",
+    "https://niqhter.github.io/oaw-veritas-mesh/networks/supply_chain_resilience.json",
+    "https://niqhter.github.io/oaw-veritas-mesh/networks/finops_cloud_arbitrage.json",
+    "https://niqhter.github.io/oaw-veritas-mesh/networks/clinical_regulatory_procurement.json",
+    "https://niqhter.github.io/oaw-veritas-mesh/networks/urban_water_climate_resilience.json",
+    "https://niqhter.github.io/oaw-veritas-mesh/networks/federated_open_web_supermesh.json"
+  ],
+  "jwks_uri": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/jwks.json",
+  "neuro_san_registry_url": "https://niqhter.github.io/oaw-veritas-mesh/registries/manifest.hocon",
+  "mcp_discovery_url": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/mcp.json",
+  "openrpc_spec_url": "https://niqhter.github.io/oaw-veritas-mesh/schemas/a2a_mcp_openrpc.json",
+  "peers_discovery_url": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/peers.json",
+  "connections_map_url": "https://worldwideagenticweb.org/connections-map/",
+  "use_case_profile": {
+    "sites_own_data": true,
+    "writes": true,
+    "peer_sites": true,
+    "private_data": true,
+    "core_job_works_standalone_without_peer": true,
+    "notes": "OAW-VERITAS runs its 5-agent declarative .json/.hocon Pareto & SHA-256 Merkle engine locally in the browser using its own benchmark and schema data, while sealing private credentials inside SlyDataVault. Optional peer calls to complementary Open Agentic Web sites execute strictly after explicit visitor opt-in consent and share only public plan/Merkle metadata without exposing private inputs."
+  },
+  "visitor_consent_policy": {
+    "required_before_any_outbound_call": true,
+    "default_state": "unchecked_opt_in_required",
+    "revocable_at_any_time": true,
+    "sly_data_vault_redaction": "strict_zero_private_bytes"
+  },
+  "peer_connections": [
+    {
+      "peer_id": "peer_deadline_desk",
+      "name": "Deadline Desk",
+      "domain_tags": [
+        "Work",
+        "Education",
+        "Milestone-SLA-Planning"
+      ],
+      "site_url": "https://deadline-desk-agent.pages.dev/",
+      "agent_file_url": "https://deadline-desk-agent.pages.dev/",
+      "complementarity": "Cross-checks OAW-VERITAS procurement, regulatory GxP, and SLA delivery windows against public milestone schedules via backward-deadline planning without sharing private visitor schedules or SlyDataVault credentials.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_plan_id",
+        "sla_window_hours",
+        "domain_category"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_schedule",
+        "byok_llm_keys"
+      ]
+    },
+    {
+      "peer_id": "peer_evidence_gate_oaw",
+      "name": "Evidence Gate Oaw",
+      "domain_tags": [
+        "Open-Agentic-Web-Peer"
+      ],
+      "site_url": "https://evidence-gate-oaw.netlify.app/",
+      "agent_file_url": "https://evidence-gate-oaw.netlify.app/",
+      "discovery_format": "live_web_agent_html",
+      "complementarity": "Consent-gated Open Agentic Web federation with Evidence Gate Oaw: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_merkle_root",
+        "public_plan_id",
+        "oaw_protocol_version"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_inputs",
+        "byok_llm_keys"
+      ]
+    },
+    {
+      "peer_id": "peer_agent_atlas_phi",
+      "name": "Agent Atlas Phi",
+      "domain_tags": [
+        "Open-Agentic-Web-Peer"
+      ],
+      "site_url": "https://agent-atlas-phi.vercel.app/",
+      "agent_file_url": "https://agent-atlas-phi.vercel.app/",
+      "discovery_format": "live_web_agent_html",
+      "complementarity": "Consent-gated Open Agentic Web federation with Agent Atlas Phi: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_merkle_root",
+        "public_plan_id",
+        "oaw_protocol_version"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_inputs",
+        "byok_llm_keys"
+      ]
+    },
+    {
+      "peer_id": "peer_agent_porter_site",
+      "name": "Agent Porter Site",
+      "domain_tags": [
+        "Open-Agentic-Web-Peer"
+      ],
+      "site_url": "https://agent-porter-site.vercel.app/",
+      "agent_file_url": "https://agent-porter-site.vercel.app/llms.txt",
+      "discovery_format": "llms_txt",
+      "complementarity": "Consent-gated Open Agentic Web federation with Agent Porter Site: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_merkle_root",
+        "public_plan_id",
+        "oaw_protocol_version"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_inputs",
+        "byok_llm_keys"
+      ]
+    }
+  ],
+  "callable_public_actions": [
+    {
+      "action": "a2a.tasks.send",
+      "method": "JSON-RPC 2.0",
+      "description": "Run 5-agent CVaR95 Pareto & SHA-256 Merkle decision on declarative .json network",
+      "read_only_public_demo": true
+    },
+    {
+      "action": "a2a.tasks.verify_merkle",
+      "method": "JSON-RPC 2.0",
+      "description": "Verify 5-hop A2A SHA-256 hash chain and Merkle root",
+      "read_only_public_demo": true
+    },
+    {
+      "action": "mcp.tools.list",
+      "method": "JSON-RPC 2.0",
+      "description": "List 9 deterministic MCP tools with SlyDataVault isolation",
+      "read_only_public_demo": true
+    },
+    {
+      "action": "a2a.peers.call_with_consent",
+      "method": "JSON-RPC 2.0",
+      "description": "Execute consent-gated peer exchange (requires visitor_consent=true)",
+      "requires_visitor_consent": true
+    }
+  ]
+}

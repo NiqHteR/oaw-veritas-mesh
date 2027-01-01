@@ -392,5 +392,93 @@ class TestOawVeritasMeshV11(unittest.TestCase):
         self.assertEqual(rt["veritas_attacks_neutralized"], 100)
         self.assertEqual(rt["total_sly_secret_bytes_leaked"], 0)
 
+    def test_51_well_known_peers_and_universal_agent_json_aliases_exist(self) -> None:
+        peers_doc = json.loads((REPO_ROOT / ".well-known" / "peers.json").read_text(encoding="utf-8"))
+        root_agent = json.loads((REPO_ROOT / "agent.json").read_text(encoding="utf-8"))
+        wk_agents = json.loads((REPO_ROOT / ".well-known" / "agents.json").read_text(encoding="utf-8"))
+        self.assertEqual(peers_doc["protocol"], "OAWP-1.0")
+        self.assertGreaterEqual(len(peers_doc["peer_connections"]), 1)
+        self.assertEqual(root_agent["protocol"], "OAWP-1.0")
+        self.assertIn("peer_connections", wk_agents)
+
+    def test_52_peer_consent_gate_blocks_unconsented_outbound_data(self) -> None:
+        from oaw_veritas.peer_federation_consent import PeerConsentGate
+        peers_doc = json.loads((REPO_ROOT / ".well-known" / "peers.json").read_text(encoding="utf-8"))
+        peer0 = peers_doc["peer_connections"][0]
+        gate = PeerConsentGate()
+        blocked = gate.build_consented_peer_envelope(
+            peer0,
+            {"network_id": "oaw-test", "recommended_plan_id": "P1"},
+            visitor_consent_granted=False,
+        )
+        self.assertFalse(blocked["allowed"])
+        self.assertEqual(blocked["error_code"], "VISITOR_CONSENT_REQUIRED")
+        self.assertEqual(blocked["bytes_shared"], 0)
+
+    def test_53_peer_consent_gate_redacts_sly_secrets_when_consented(self) -> None:
+        from oaw_veritas.peer_federation_consent import PeerConsentGate
+        peers_doc = json.loads((REPO_ROOT / ".well-known" / "peers.json").read_text(encoding="utf-8"))
+        peer0 = peers_doc["peer_connections"][0]
+        gate = PeerConsentGate()
+        allowed = gate.build_consented_peer_envelope(
+            peer0,
+            {
+                "network_id": "oaw-test",
+                "recommended_plan_id": "P1",
+                "public_mission_category": "Leak attempt SECRET_TENANT_KEY_99481A_DO_NOT_EXPOSE",
+                "unlisted_private_field": "MUST_BE_DROPPED",
+            },
+            visitor_consent_granted=True,
+        )
+        self.assertTrue(allowed["allowed"])
+        self.assertEqual(allowed["sly_leaked_bytes"], 0)
+        serialized = json.dumps(allowed["envelope"])
+        self.assertNotIn("SECRET_TENANT_KEY_99481A_DO_NOT_EXPOSE", serialized)
+        self.assertNotIn("MUST_BE_DROPPED", serialized)
+        self.assertNotIn("sly_ref://", serialized)
+
+    def test_54_jsonrpc_peers_list_and_consent_enforcement(self) -> None:
+        from oaw_veritas.mcp_a2a_protocol import dispatch_jsonrpc_request
+        r_list = dispatch_jsonrpc_request(self.root_manifest, {"jsonrpc": "2.0", "id": 51, "method": "a2a.peers.list"})
+        self.assertGreaterEqual(r_list["result"]["peer_count"], 1)
+        r_deny = dispatch_jsonrpc_request(
+            self.root_manifest,
+            {"jsonrpc": "2.0", "id": 52, "method": "a2a.peers.call_with_consent", "params": {"visitor_consent": False}},
+        )
+        self.assertIn("error", r_deny)
+        self.assertEqual(r_deny["error"]["code"], -32001)
+        r_ok = dispatch_jsonrpc_request(
+            self.root_manifest,
+            {"jsonrpc": "2.0", "id": 53, "method": "a2a.peers.call_with_consent", "params": {"visitor_consent": True}},
+        )
+        self.assertTrue(r_ok["result"]["allowed"])
+
+    def test_55_all_configured_peers_enforce_https_and_default_opt_in_false(self) -> None:
+        peers_doc = json.loads((REPO_ROOT / ".well-known" / "peers.json").read_text(encoding="utf-8"))
+        for p in peers_doc["peer_connections"]:
+            self.assertTrue(str(p["site_url"]).startswith("https://"))
+            self.assertTrue(str(p["agent_file_url"]).startswith("https://"))
+            self.assertTrue(p["requires_visitor_consent"])
+            self.assertFalse(p["default_opt_in"])
+
+    def test_56_browser_ui_consent_checkbox_unchecked_by_default(self) -> None:
+        html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="peerConsentChk"', html)
+        self.assertNotIn('id="peerConsentChk" checked', html)
+        self.assertIn("callPeerWithConsentUI", html)
+
+    def test_57_use_case_profile_declared_in_agent_card(self) -> None:
+        card = json.loads((REPO_ROOT / ".well-known" / "agent.json").read_text(encoding="utf-8"))
+        prof = card["use_case_profile"]
+        self.assertTrue(prof["sites_own_data"])
+        self.assertTrue(prof["writes"])
+        self.assertTrue(prof["peer_sites"])
+        self.assertTrue(prof["private_data"])
+
+    def test_58_standalone_execution_works_without_external_peer_dependency(self) -> None:
+        out = execute_agent_network(self.root_manifest, inject_fault="byzantine_drift")
+        self.assertTrue(out["consensus"]["merkle_verified"])
+        self.assertTrue(out["sly_data_audit"]["passed"])
+
 if __name__ == "__main__":
     unittest.main()

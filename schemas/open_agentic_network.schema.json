@@ -267,6 +267,14 @@
           }
         }
       }
+    },
+    "peer_agent_connections": {
+      "type": "array",
+      "description": "Complementary Open Agentic Web peer agent files called strictly after explicit visitor opt-in consent."
+    },
+    "use_case_profile": {
+      "type": "object",
+      "description": "Open Agentic Web 4-dimension capability & privacy profile (Site's own data, Writes, Peer sites, Private data)."
     }
   }
 }

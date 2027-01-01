@@ -111,6 +111,41 @@
       }
     },
     {
+      "name": "a2a.peers.list",
+      "summary": "Lists complementary Open Agentic Web peer agent connections and visitor consent requirements.",
+      "params": [],
+      "result": {
+        "name": "PeersList",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "name": "a2a.peers.call_with_consent",
+      "summary": "Prepares a consent-gated, Sly-Data-redacted outbound peer envelope ONLY when visitor_consent is explicitly true.",
+      "params": [
+        {
+          "name": "peer_id",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "visitor_consent",
+          "schema": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "result": {
+        "name": "PeerCallReceipt",
+        "schema": {
+          "type": "object"
+        }
+      }
+    },
+    {
       "name": "a2a.tasks.verify_merkle",
       "summary": "Cryptographically verifies a 5-hop A2A JSON-RPC trace against an expected SHA-256 Merkle root.",
       "params": [

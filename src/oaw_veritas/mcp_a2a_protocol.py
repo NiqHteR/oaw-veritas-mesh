@@ -59,6 +59,8 @@ def build_openrpc_spec(manifest: Dict[str, object], gh_user: str, gh_repo: str) 
             {"name": "mcp.tools.call", "summary": "Executes a named deterministic MCP tool under Sly-Data isolation.", "params": [{"name": "name", "schema": {"type": "string"}}, {"name": "arguments", "schema": {"type": "object"}}], "result": {"name": "ToolCallResult", "schema": {"type": "object"}}},
             {"name": "a2a.agent.hotplug", "summary": "Validates and hot-plugs an external 3rd-party .well-known Agent Card into the discovery pool.", "params": [{"name": "agent_card", "schema": {"type": "object"}}], "result": {"name": "HotPlugResult", "schema": {"type": "object"}}},
             {"name": "a2a.tasks.send", "summary": "Executes a multi-agent mission across the declarative .json DAG and returns a JWS-signed SHA-256 Merkle receipt.", "params": [{"name": "mission", "schema": {"type": "string"}}, {"name": "risk_aversion", "schema": {"type": "number"}}, {"name": "inject_fault", "schema": {"type": "string"}}], "result": {"name": "TaskReceipt", "schema": {"type": "object"}}},
+            {"name": "a2a.peers.list", "summary": "Lists complementary Open Agentic Web peer agent connections and visitor consent requirements.", "params": [], "result": {"name": "PeersList", "schema": {"type": "object"}}},
+            {"name": "a2a.peers.call_with_consent", "summary": "Prepares a consent-gated, Sly-Data-redacted outbound peer envelope ONLY when visitor_consent is explicitly true.", "params": [{"name": "peer_id", "schema": {"type": "string"}}, {"name": "visitor_consent", "schema": {"type": "boolean"}}], "result": {"name": "PeerCallReceipt", "schema": {"type": "object"}}},
             {"name": "a2a.tasks.verify_merkle", "summary": "Cryptographically verifies a 5-hop A2A JSON-RPC trace against an expected SHA-256 Merkle root.", "params": [{"name": "envelopes", "schema": {"type": "array"}}, {"name": "expected_merkle_root", "schema": {"type": "string"}}], "result": {"name": "VerifyResult", "schema": {"type": "object"}}},
         ],
     }
@@ -207,6 +209,43 @@ def dispatch_jsonrpc_request(manifest: Dict[str, object], request: Dict[str, obj
                     "fault_recovery": exec_out["fault_recovery"],
                 },
             }
+
+        if method == "a2a.peers.list":
+            peers = list(manifest.get("peer_agent_connections") or [])
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {
+                    "network_id": manifest["network_id"],
+                    "visitor_consent_required": True,
+                    "peer_count": len(peers),
+                    "peers": peers,
+                },
+            }
+
+        if method == "a2a.peers.call_with_consent":
+            from .peer_federation_consent import PeerConsentGate
+            peers = list(manifest.get("peer_agent_connections") or [])
+            pid = str(params.get("peer_id", ""))
+            target = next((p for p in peers if str(p.get("peer_id")) == pid), (peers[0] if peers else None))
+            if not target:
+                return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32602, "message": "No peer_agent_connections configured"}}
+            consent_flag = params.get("visitor_consent") is True
+            gate = PeerConsentGate()
+            verdict = gate.build_consented_peer_envelope(
+                target,
+                {
+                    "network_id": manifest["network_id"],
+                    "domain": manifest.get("domain", "general"),
+                    "recommended_plan_id": str(params.get("recommended_plan_id", "P4_HYBRID_IZMIR_GDANSK_CORRIDOR")),
+                    "sla_window_hours": int(params.get("sla_window_hours", 72)),
+                    "public_mission_category": str(params.get("public_mission_category", manifest.get("domain", "general"))),
+                },
+                visitor_consent_granted=consent_flag,
+            )
+            if not verdict["allowed"]:
+                return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32001, "message": verdict["message"], "data": {"error_code": verdict["error_code"]}}}
+            return {"jsonrpc": "2.0", "id": req_id, "result": verdict}
 
         if method == "a2a.tasks.verify_merkle":
             ok, root_or_err = verify_merkle_audit_bundle(

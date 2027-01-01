@@ -1,0 +1,117 @@
+{
+  "protocol": "OAWP-1.0",
+  "version": "1.6.0",
+  "caller_name": "OAW-VERITAS: Declarative .JSON Open Agentic Web Mesh",
+  "caller_site_url": "https://niqhter.github.io/oaw-veritas-mesh/",
+  "caller_agent_card_url": "https://niqhter.github.io/oaw-veritas-mesh/.well-known/agent.json",
+  "connections_map_url": "https://worldwideagenticweb.org/connections-map/",
+  "use_case_profile": {
+    "sites_own_data": true,
+    "writes": true,
+    "peer_sites": true,
+    "private_data": true,
+    "core_job_works_standalone_without_peer": true,
+    "notes": "OAW-VERITAS runs its 5-agent declarative .json/.hocon Pareto & SHA-256 Merkle engine locally in the browser using its own benchmark and schema data, while sealing private credentials inside SlyDataVault. Optional peer calls to complementary Open Agentic Web sites execute strictly after explicit visitor opt-in consent and share only public plan/Merkle metadata without exposing private inputs."
+  },
+  "visitor_consent_policy": {
+    "required_before_any_outbound_call": true,
+    "default_state": "unchecked_opt_in_required",
+    "revocable_at_any_time": true,
+    "sly_data_vault_redaction": "strict_zero_private_bytes"
+  },
+  "peer_connections": [
+    {
+      "peer_id": "peer_deadline_desk",
+      "name": "Deadline Desk",
+      "domain_tags": [
+        "Work",
+        "Education",
+        "Milestone-SLA-Planning"
+      ],
+      "site_url": "https://deadline-desk-agent.pages.dev/",
+      "agent_file_url": "https://deadline-desk-agent.pages.dev/",
+      "complementarity": "Cross-checks OAW-VERITAS procurement, regulatory GxP, and SLA delivery windows against public milestone schedules via backward-deadline planning without sharing private visitor schedules or SlyDataVault credentials.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_plan_id",
+        "sla_window_hours",
+        "domain_category"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_schedule",
+        "byok_llm_keys"
+      ]
+    },
+    {
+      "peer_id": "peer_evidence_gate_oaw",
+      "name": "Evidence Gate Oaw",
+      "domain_tags": [
+        "Open-Agentic-Web-Peer"
+      ],
+      "site_url": "https://evidence-gate-oaw.netlify.app/",
+      "agent_file_url": "https://evidence-gate-oaw.netlify.app/",
+      "discovery_format": "live_web_agent_html",
+      "complementarity": "Consent-gated Open Agentic Web federation with Evidence Gate Oaw: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_merkle_root",
+        "public_plan_id",
+        "oaw_protocol_version"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_inputs",
+        "byok_llm_keys"
+      ]
+    },
+    {
+      "peer_id": "peer_agent_atlas_phi",
+      "name": "Agent Atlas Phi",
+      "domain_tags": [
+        "Open-Agentic-Web-Peer"
+      ],
+      "site_url": "https://agent-atlas-phi.vercel.app/",
+      "agent_file_url": "https://agent-atlas-phi.vercel.app/",
+      "discovery_format": "live_web_agent_html",
+      "complementarity": "Consent-gated Open Agentic Web federation with Agent Atlas Phi: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_merkle_root",
+        "public_plan_id",
+        "oaw_protocol_version"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_inputs",
+        "byok_llm_keys"
+      ]
+    },
+    {
+      "peer_id": "peer_agent_porter_site",
+      "name": "Agent Porter Site",
+      "domain_tags": [
+        "Open-Agentic-Web-Peer"
+      ],
+      "site_url": "https://agent-porter-site.vercel.app/",
+      "agent_file_url": "https://agent-porter-site.vercel.app/llms.txt",
+      "discovery_format": "llms_txt",
+      "complementarity": "Consent-gated Open Agentic Web federation with Agent Porter Site: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.",
+      "requires_visitor_consent": true,
+      "default_opt_in": false,
+      "shared_public_fields": [
+        "public_merkle_root",
+        "public_plan_id",
+        "oaw_protocol_version"
+      ],
+      "never_shared_private_fields": [
+        "sly_data_vault_secrets",
+        "visitor_private_inputs",
+        "byok_llm_keys"
+      ]
+    }
+  ]
+}

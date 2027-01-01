@@ -19,3 +19,13 @@
 - Well-Known ECDSA P-256 Public JWKS: https://niqhter.github.io/oaw-veritas-mesh/.well-known/jwks.json
 - Well-Known Deterministic MCP Hub Manifest: https://niqhter.github.io/oaw-veritas-mesh/.well-known/mcp.json
 - OpenRPC 1.3.2 A2A & MCP JSON-RPC Specification: https://niqhter.github.io/oaw-veritas-mesh/schemas/a2a_mcp_openrpc.json
+
+## Open Agentic Web Use-Case Profile & Peer Connections (Explicit Visitor Consent Required)
+- Universal Agent Card Alias: https://niqhter.github.io/oaw-veritas-mesh/agent.json
+- Peer Connections & Consent Policy Manifest: https://niqhter.github.io/oaw-veritas-mesh/.well-known/peers.json
+- Use-Case Profile: Site's own data = Yes | Writes (local signed Merkle audit bundle) = Yes | Peer sites (optional, explicit visitor opt-in consent required) = Yes | Private data (SlyDataVault secrets & BYOK keys kept strictly local, never shared) = Yes
+- Core Autonomy: OAW-VERITAS's core 5-agent Pareto CVaR95 & SHA-256 Merkle engine runs standalone in-browser without requiring any peer site.
+- Connected Peer Agent (Consent-Gated): Deadline Desk | Site: https://deadline-desk-agent.pages.dev/ | Agent File: https://deadline-desk-agent.pages.dev/ | Purpose: Cross-checks OAW-VERITAS procurement, regulatory GxP, and SLA delivery windows against public milestone schedules via backward-deadline planning without sharing private visitor schedules or SlyDataVault credentials.
+- Connected Peer Agent (Consent-Gated): Evidence Gate Oaw | Site: https://evidence-gate-oaw.netlify.app/ | Agent File: https://evidence-gate-oaw.netlify.app/ | Purpose: Consent-gated Open Agentic Web federation with Evidence Gate Oaw: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.
+- Connected Peer Agent (Consent-Gated): Agent Atlas Phi | Site: https://agent-atlas-phi.vercel.app/ | Agent File: https://agent-atlas-phi.vercel.app/ | Purpose: Consent-gated Open Agentic Web federation with Agent Atlas Phi: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.
+- Connected Peer Agent (Consent-Gated): Agent Porter Site | Site: https://agent-porter-site.vercel.app/ | Agent File: https://agent-porter-site.vercel.app/llms.txt | Purpose: Consent-gated Open Agentic Web federation with Agent Porter Site: exchanges only public OAWP-1.0 SHA-256 Merkle attestation and non-sensitive Pareto plan metadata after explicit visitor opt-in.

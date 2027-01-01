@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use OAW-VERITAS or the OAWP-1.0 schema in your agentic web research, please cite it as below."
 title: "OAW-VERITAS: Declarative .JSON & Neuro-SAN .HOCON Open Agentic Web Multi-Agent Mesh"
-version: "1.4.0"
+version: "1.6.0"
 date-released: "2026-12-26"
 license: "MIT"
 url: "https://niqhter.github.io/oaw-veritas-mesh/"
