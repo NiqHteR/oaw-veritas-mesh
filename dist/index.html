@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OAW-VERITAS v1.6 - Open Agentic Web Declarative Multi-Agent Command Center</title>
+  <title>OAW-VERITAS: Agentic Mesh</title>
+  <meta name="description" content="Declarative .JSON & Neuro-SAN multi-agent mesh with SHA-256 Merkle proofs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OAW-VERITAS" />
+  <meta property="og:title" content="OAW-VERITAS: Agentic Mesh" />
+  <meta property="og:description" content="Declarative .JSON & Neuro-SAN multi-agent mesh with SHA-256 Merkle proofs." />
+  <meta property="og:url" content="https://niqhter.github.io/oaw-veritas-mesh/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/NiqHteR/oaw-veritas-mesh/main/assets/gallery/00_Devpost_Cover_Thumbnail_3x2.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OAW-VERITAS: Agentic Mesh" />
+  <meta name="twitter:description" content="Declarative .JSON & Neuro-SAN multi-agent mesh with SHA-256 Merkle proofs." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/NiqHteR/oaw-veritas-mesh/main/assets/gallery/00_Devpost_Cover_Thumbnail_3x2.png" />
+
   <link rel="agent-network" type="application/json" href="agent_network.json" />
   <style>
     :root {
@@ -91,10 +103,11 @@
 <body>
   <header>
     <div class="brand">
-      <h1>OAW-VERITAS v1.6 // Declarative Open Agentic Web Multi-Agent Mesh</h1>
-      <div class="sub" id="brandSub">Cognizant Open Agentic Web Challenge &bull; Protokol OAWP-1.0 &bull; 5 .JSON Alan Agi + Neuro-SAN .HOCON + Canli .well-known A2A + Sly-Data Kasa + SHA-256 Merkle Kaniti</div>
+      <h1>OAW-VERITAS v1.7 // Declarative Open Agentic Web Multi-Agent Mesh</h1>
+      <div class="sub" id="brandSub">Cognizant Open Agentic Web Challenge &bull; Protocol OAWP-1.0 &bull; 5 .JSON &amp; Neuro-SAN .HOCON Meshes + Consent-Gated Peer Federation + ECDSA P-256 Merkle Proofs</div>
     </div>
     <div class="pill-bar">
+      <a href="https://worldwideagenticweb.org/connections-map/" target="_blank" title="Official Open Agentic Web Participant" style="display:inline-flex;align-items:center;gap:6px;background:#0a1936;border:1px solid #60a5fa;border-radius:999px;padding:3px 10px 3px 4px;text-decoration:none;color:#f8fafc;font-size:11.5px;font-weight:800;"><img src="assets/badge/open-agentic-web-challenge-participant-oaw-veritas-agentic-mesh-linkedin.png" alt="WWAW Participant Badge" style="width:24px;height:24px;border-radius:50%;display:block;" /><span>WWAW PARTICIPANT</span></a>
       <button class="lang-btn" id="langBtn" onclick="toggleLang()">Dil: TR / Switch to EN</button>
       <span class="pill ok" id="schemaBadge">OAWP-1.0 JSON Schema: VALID</span>
       <a class="pill" href="agent_network.json" target="_blank">agent_network.json</a>
@@ -109,7 +122,7 @@
   </header>
 
   <div class="guide-strip" id="guideStrip">
-    <strong>Hizli Kullanim Yonlendirmesi (TR):</strong> 1) Yukaridan 4 <code>.json</code> alan topolojisinden birini veya Kaos Ariza testini secin &rarr; 2) <strong>Cok-Ajanli Agi Calistir</strong> butonuna basin &rarr; 3) <strong>SHA-256 Merkle Kanitini Dogrula</strong> veya <strong>1-Bayt Kurcalama Testi</strong> ile kriptografik denetimi canli gorun &rarr; 4) <strong>.well-known Canli Kesif</strong> ile HTTP A2A kartini sorgulayin.
+    <strong>Quick Judge Walkthrough (EN):</strong> 1) Select any of the 5 declarative <code>.json</code> domain networks or inject a Chaos Fault &rarr; 2) Click <strong>Execute Multi-Agent Mesh</strong> or <strong>Guided Judge Auto-Demo</strong> &rarr; 3) Verify <strong>SHA-256 / ECDSA P-256 Merkle</strong> proofs or test <strong>Consent-Gated Peer Sites</strong> in Tab 8.
   </div>
 
   <div class="ctrl-grid">
@@ -289,7 +302,7 @@
 
       <div id="tab-byok" class="tab-pane">
         <p style="font-size:12px;color:var(--muted);margin-top:0;">
-          OAW-VERITAS varsayilan olarak hicbir API anahtari gerektirmeden tarayicida deterministik calisir. Dogrulanmis Pareto ve Merkle ciktisi ustunde canli OpenAI / OpenRouter / Gemini ozeti almak isterseniz gecici oturum anahtari girebilirsiniz (yalnizca RAM'de tutulur, kaydedilmez):
+          Declarative .JSON &amp; Neuro-SAN multi-agent mesh with SHA-256 Merkle proofs. Runs deterministically in-browser with zero required API keys; optional session-only OpenAI / OpenRouter / Gemini BYOK keys stay strictly in volatile RAM:
         </p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
           <input type="text" id="byokUrl" value="https://api.openai.com/v1/chat/completions" />
@@ -371,6 +384,24 @@
       document.getElementById('tBtn3').textContent = L.t3;
       document.getElementById('tBtn4').textContent = L.t4;
       document.getElementById('tBtn5').textContent = L.t5;
+      
+      const isEn = (UI_LANG === 'en');
+      const tb6 = document.getElementById('tBtn6');
+      if (tb6) tb6.textContent = isEn ? '6. Neuro-SAN .HOCON & Federation' : '6. Neuro-SAN .HOCON & Federasyon';
+      const tb7 = document.getElementById('tBtn7');
+      if (tb7) tb7.textContent = isEn ? '7. A2A/MCP JSON-RPC & Red-Team' : '7. A2A/MCP JSON-RPC & Red-Team';
+      const tb8 = document.getElementById('tBtn8');
+      if (tb8) tb8.textContent = isEn ? '8. Peer Sites & Visitor Consent' : '8. Es-Aglar & Ziyaretci Onayi';
+      const bTour = document.getElementById('btnTour');
+      if (bTour && !AUTO_TOUR_RUNNING) bTour.innerHTML = isEn ? '&#9654; Guided Judge Auto-Demo' : '&#9654; Otonom Juri Turu';
+      const bHead = document.getElementById('benchHeader');
+      if (bHead && OAW_BOOT && OAW_BOOT.benchmark) {
+        const B = OAW_BOOT.benchmark;
+        bHead.innerHTML = isEn
+          ? `<strong>${B.total_episodes}-Episode (${B.domain_count} Meshes) Synthetic Verification:</strong> Schema Pass <strong>${B.schema_pass_count}/${B.total_episodes}</strong> &bull; Chaos Self-Healing <strong>${B.mesh_fault_healed_count}/${B.fault_injected_episodes}</strong> (static baseline: ${B.static_baseline_survived_count}/${B.fault_injected_episodes}) &bull; Modeled Mean Pareto Lift <strong>+${B.mean_pareto_utility_lift_pct}%</strong> &bull; Sly-Data Leakage <strong>0 Bytes</strong>.`
+          : `<strong>${B.total_episodes}-Bolum (${B.domain_count} Alan) Sentetik Dogrulama:</strong> Sema Uyumu <strong>${B.schema_pass_count}/${B.total_episodes}</strong> &bull; Kaos Oz-Iyilestirme <strong>${B.mesh_fault_healed_count}/${B.fault_injected_episodes}</strong> (statik baz: ${B.static_baseline_survived_count}/${B.fault_injected_episodes}) &bull; Modellenen Pareto Kazanci <strong>+${B.mean_pareto_utility_lift_pct}%</strong> &bull; Sly-Data Sizinti <strong>0 Bayt</strong>.`;
+      }
+
       if (LAST_EXECUTION) renderUI();
     }
 
@@ -1042,6 +1073,7 @@
       document.getElementById('budgetSlider').addEventListener('input', e => { document.getElementById('budgetVal').textContent = '$' + (+e.target.value).toFixed(3); runAgenticMesh(); });
 
       resetEditorManifest();
+      if (UI_LANG === 'tr') toggleLang();
     })();
   </script>
 </body>

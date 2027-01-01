@@ -480,5 +480,18 @@ class TestOawVeritasMeshV11(unittest.TestCase):
         self.assertTrue(out["consensus"]["merkle_verified"])
         self.assertTrue(out["sly_data_audit"]["passed"])
 
+    def test_59_english_default_meta_opengraph_and_crawler_tags(self) -> None:
+        html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<html lang="en">', html)
+        self.assertIn("<title>OAW-VERITAS: Agentic Mesh</title>", html)
+        self.assertIn('property="og:description"', html)
+        self.assertIn("if (UI_LANG === 'tr') toggleLang();", html)
+        self.assertNotIn("OAW-VERITAS varsayilan olarak hicbir API anahtari", html)
+
+    def test_60_official_wwaw_participant_badge_asset_present(self) -> None:
+        html = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("WWAW PARTICIPANT", html)
+        self.assertTrue((REPO_ROOT / "docs" / "assets" / "badge" / "wwaw_participant_badge.svg").is_file())
+
 if __name__ == "__main__":
     unittest.main()
